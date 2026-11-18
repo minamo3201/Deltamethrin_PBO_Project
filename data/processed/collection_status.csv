@@ -1,0 +1,9 @@
+database,records_collected,coverage_or_missing,analysis_readiness,notes
+PubChem,2,"Measured assay records: Not collected; chemical identity records available",limited,"CID 40585 and CID 5794; require PUG assay bioactivity extraction for full assay coverage"
+CTD,0,"Chemical-gene, disease and pathway records not collected",not_ready,"Need CTD chemical IDs and current downloadable TSV/API records"
+EPA CompTox/ToxCast,0,"DTXSID mappings and assay concentration-response values not collected",not_ready,"EPA API requires free API key; downloadable invitrodb release can be used"
+ChEMBL,0,"Compound mappings and bioactivity records not collected",not_ready,"Need API query by structure/CAS and target/assay review"
+PubMed,6,"Search is not exhaustive; abstracts omit many model/concentration/quantitative details",partial,"Three channel/CYP records and two insect combination efficacy records plus one WHO summarized combination metabolism record; insect data are not human neurotoxicity"
+UniProt,0,"VGSC and CYP protein records not collected",not_ready,"Gene identifiers in crosswalk are not UniProt protein records"
+Reactome,0,"Pathway records not collected",not_ready,"Need species-specific pathway mapping; do not infer PBO/deltamethrin pathway membership"
+Combination toxicity,3,"No mammalian/human neurotoxicity combination record or formal interaction estimate extracted; two mosquito efficacy studies and one summarized mouse metabolism record",not_ready,"Cannot estimate human neurotoxicity synergy; insect efficacy studies are species- and endpoint-specific"

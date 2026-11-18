@@ -1,0 +1,6 @@
+﻿database,verified_records,missing,analysis
+CTD,3,chemical-disease results not extracted; full CTD chemical-specific table and CTD PBO accession not resolved,qualitative gene-expression/methylation links only; do not infer direct protein binding or disease causality
+ChEMBL,2,compound IDs only; no CYP/VGSC assay IC50/EC50 values verified,not ready for potency analysis
+UniProt,4,other relevant VGSC/CYP isoforms not exhaustively collected,identifier/function context only; not compound-effect evidence
+Reactome,4,specific deltamethrin and PBO pathway membership not verified; organism-specific reaction detail absent,contextual pathway mapping only
+EPA ToxCast via T3DB secondary source,5,raw invitrodb v4.3 chemical-assay rows and curve metadata not retrieved; only published historical endpoint summaries,limited AC50 description; confirm against official raw release before pooling

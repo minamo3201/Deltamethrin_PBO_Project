@@ -1,0 +1,3 @@
+﻿compound,cas,pubchem_cid,chembl_id,record_type,assay_or_activity,target,species,model,endpoint,value,unit,evidence,url
+deltamethrin,52918-63-5,40585,CHEMBL1593566,compound cross-reference,Not found in verified search,Not found,NA,NA,IC50/EC50 bioactivity not verified,Not found,NA,identifier only; no experimental assay value collected,https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1593566
+piperonyl butoxide,51-03-6,5794,CHEMBL1201131,compound cross-reference,Not found in verified search,Not found,NA,NA,IC50/EC50 bioactivity not verified,Not found,NA,identifier only; no experimental assay value collected,https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1201131

@@ -1,0 +1,3 @@
+﻿entity,CAS,PubChem_CID,CTD_chemical_accession,DSSTox_DTXSID,ChEMBL_ID,gene_or_protein_IDs,notes
+deltamethrin,52918-63-5,40585,C017180,DTXSID8020381,CHEMBL1593566,SCN9A=NCBI Gene 6335/UniProt Q15858; CYP3A4=NCBI Gene 1576/UniProt P08684,IDs do not imply target interaction; confirm exact stereochemical mapping.
+piperonyl butoxide,51-03-6,5794,Not resolved,DTXSID1021166,CHEMBL1201131,CYP2J2=NCBI Gene 1573/UniProt P51589; CYP3A4=NCBI Gene 1576/UniProt P08684,CYP2J2 assay measured activity found in secondary ToxCast-derived source; CYP3A4 protein mapping is contextual only.

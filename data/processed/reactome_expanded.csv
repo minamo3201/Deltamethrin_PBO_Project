@@ -1,0 +1,5 @@
+﻿stable_id,pathway,species,entity,relevance,evidence,value,unit,url
+R-HSA-983712,Ion channel transport,Homo sapiens,general ion channels,broad pathway context for VGSC ion flux; not a deltamethrin interaction record,curated pathway,NA,NA,https://reactome.org/content/detail/R-HSA-983712
+R-HSA-211981,Xenobiotics,Homo sapiens,xenobiotic metabolism including microsomal CYPs,general xenobiotic metabolism context; no PBO-specific event established here,curated pathway,NA,NA,https://reactome.org/content/detail/R-HSA-211981
+R-HSA-52639,CYP3A4 at endoplasmic reticulum membrane,Homo sapiens,CYP3A4; pathway event includes CYP3A4 inhibitors,CYP metabolism pathway context; does not imply PBO is a curated inhibitor participant,curated pathway,NA,NA,https://www.reactome.org/content/detail/R-HSA-52639
+Interactor:P08684,CYP3A4 interactor page,Homo sapiens,UniProt P08684 / CYP3A4,cross-reference only,curated interactor mapping,NA,NA,https://reactome.org/content/detail/interactor/P08684

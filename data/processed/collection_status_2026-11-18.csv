@@ -1,0 +1,8 @@
+﻿"database","status","coverage","limitation"
+"PubChem","verified","Chemical IDs, CAS, formulas, MW and PBO cross refs checked","No PubChem assay export collected."
+"EPA CompTox","summary verified; assay values pending","Deltamethrin DTXSID and 118/569 assay coverage summary observed","Raw invitroDB rows, AC50 curves/QC and PBO chemical-specific summary not retrieved."
+"CTD","primary retrieval failed","Existing three records reviewed as secondary mirror claims only","CTD blocked by robots; PBO accession unresolved."
+"ChEMBL","compound IDs cross-verified; activities not verified","CHEMBL IDs linked by PubChem","No bioactivity rows acquired."
+"UniProt","partial verified","Human SCN9A Q15858 verified; CYP2J2 P51589 linked","Not a chemical interaction source; all original rows not exhaustively audited."
+"Reactome","partial verified","SCN9A sodium transport reaction R-HSA-9717382 verified","Existing four entries not all reviewed for current stable IDs; no deltamethrin/PBO membership established."
+"PubMed","abstract-level verified additions","Nav channel, insect CYP metabolism/PBO, rodent behavior, human pyrethroid biomarker association","Full text/dose tables not acquired for several records; no human deltamethrin+PBO psychiatric study identified."

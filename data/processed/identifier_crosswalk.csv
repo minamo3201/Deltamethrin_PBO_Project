@@ -1,0 +1,6 @@
+﻿cas_rn,chembl_id,epa_dsstox_dtxsid,gene_ids,notes,pubchem_cid,substance_name
+52918-63-5,Not collected,Not collected,,Confirm structure/isomer identity before cross-database joins.,40585,deltamethrin
+51-03-6,Not collected,Not collected,,Confirm substance vs formulation records before joins.,5794,piperonyl butoxide
+NA,Not collected,NA,SCN1A=6323; SCN2A=6326; SCN3A=6328; SCN8A=6334; SCN9A=6335; SCN10A=6336; SCN11A=11280,"NCBI Gene IDs; included as identifiers, not evidence of compound association.",NA,human VGSC alpha subunits
+NA,Not collected,NA,para=40856 (verify current NCBI Gene record before automated merge),Insect target; taxon ID 7227.,NA,Drosophila para VGSC
+NA,Not collected,NA,CYP3A4=1576; CYP2C9=1559; CYP2C19=1557; CYP1A2=1544,Candidate cross-reference identifiers only; PBO isoform-specific interaction not asserted by this mapping.,NA,human CYP family
