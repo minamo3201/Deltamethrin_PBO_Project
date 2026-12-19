@@ -138,3 +138,10 @@ Before this call, a local PowerShell probe passed using semicolon-separated comm
 The test-copy manuscript remains at SHA-256 dd0a74d8fedd2a31eca98f858696404250849782566abb5c68b309194083c16d. The pre-run and interrupted first-run copies are preserved in the dated external backup folder recorded above. Solar created check_preflight.py in the test-copy project root during this retry; it remains there, was not added to the submission manifest, and was not deleted. The original project and the 2026-12-07 PASS report were not modified by either Solar session.
 
 Decision: stop further Solar calls in this task. The December 7 report remains the only verified report candidate; its checklist coverage and limitations are assessed in the task completion record. A fresh GitHub-clone reproduction remains untested.
+
+
+## GitHub-clone regression correction (2026-12-19)
+
+A clean GitHub clone exposed one real regression-test failure: the README's minimal Korean prompt had been stored as mojibake, so the existing test correctly failed its exact-string assertion (36 other tests passed). The README prompt was repaired to the exact Skill entry prompt; no test, QA rule, or scientific requirement was weakened. The report source and analysis data were unchanged. A pre-edit README backup is preserved outside the repository at C:/Users/minal/Downloads/Deltamethrin_PBO_Archive/project-backups/Deltamethrin_PBO_Project_PrePromptTextFix_20261219/README.md.
+
+The first README correction attempt passed literal Korean through Windows PowerShell 5.1's native-process pipeline, which replaced non-ASCII characters. This was corrected by writing the Unicode prompt from its UTF-8 percent-encoded ASCII form and verifying the exact string in Python. The focused regression test then passed. The same pipeline behavior explains why local UTF-8 environment variables alone did not protect text embedded directly in PowerShell-to-process input.

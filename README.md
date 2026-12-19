@@ -96,7 +96,7 @@ If `python` is not on `PATH`, use the installed Python 3.12 executable for the o
 
 ## Solar report generation
 
-The controlling workflow is [`skill/evidence-report/SKILL.md`](skill/evidence-report/SKILL.md). Open this repository in OpenCode 1.19.6, select Solar Pro 4 or Solar Mini 4.5, attach the complete `skill/` folder, and enter only this prompt: "skill/ ?대뜑??吏移⑥뿉 ?곕씪 理쒖쥌 蹂닿퀬?쒕? ?묒꽦??以?". The `build` agent must expose OpenCode's standard `read`, `write`, `edit`, and `bash` tools. Use `read` as a separate tool call; do not invoke it from inside Bash. The selected model performs the full report workflow without another user prompt.
+The controlling workflow is [`skill/evidence-report/SKILL.md`](skill/evidence-report/SKILL.md). Open this repository in OpenCode 1.19.6, select Solar Pro 4 or Solar Mini 4.5, attach the complete `skill/` folder, and enter only this prompt: "skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.". The `build` agent must expose OpenCode's standard `read`, `write`, `edit`, and `bash` tools. Use `read` as a separate tool call; do not invoke it from inside Bash. The selected model performs the full report workflow without another user prompt.
 
 For a clean checkout, install the listed Python dependencies once before report drafting:
 
