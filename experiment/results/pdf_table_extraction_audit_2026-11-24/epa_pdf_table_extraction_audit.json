@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "source_pdf": "data/raw/source_snapshots_2026-11-24/mixture_metabolism/US_EPA_2019_Pyrethroid_FQPA_CAPHRA.pdf",
+  "source_sha256": "08482e59a677edc7c6c79ac8faf6109780588b66a13c1d5c4dcf674570feb00a",
+  "archive_pdf_sha256": "0f869ba5522262db94feb32ca43c7ebe02f76255560f0c813aa7463c0edb2d58",
+  "source_page_count": 30,
+  "unstructured_version": "0.27.37",
+  "pypdf_version": "7.1.1",
+  "pypdfium2_version": "5.15.2",
+  "unstructured_strategy": "fast (local; no hosted API)",
+  "tables_reviewed": [
+    "EPA FQPA PDF p.22 Table A.4",
+    "EPA FQPA PDF p.22 Table A.5"
+  ],
+  "manually_verified_rows": 9,
+  "unstructured_page22_table_elements": [
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "MRID 49916405: Deltamethrin: Determination of rates of metabolism of deltamethrin by tissue preparations from 15, 21, and 90-day old rats"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "Table A.4. Average (±SD) kinetic data for total DLM metabolism (CYP and CES enzymes) by liver microsomes from 15, 21 and 90-day old rats Kinetic parameter"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Age"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "PND15 PND21 PND90"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "Clint (µl/min/mg Km (µM) protein) 1.062±0.249 69.59±14.34 67.29±15.73 225.55±77.68 1.089±0.628 214.27±70.07 503.26±109.75 0.631±0.340 292.70±99.35"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Vmax (pmol/min/mg protein)"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "Table A5. Average (±SD) kinetic data for DLM metabolism by CYP and CES enzymes in liver microsomes from 15, 21 and 90-day old rats"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Kinetic parameter"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Enzyme Activity"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "CYP Enzymes"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "CES Enzymes"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Age"
+    },
+    {
+      "page": 22,
+      "element_type": "Title",
+      "text": "Clint (µl/min/mg protein)"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "PND15 59.96±12.94 PND21 185.30±66.19 PND90 438.92±90.58 PND15 11.10±1.89 PND21 43.10±11.86 PND90 68.75±22.72"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "Vmax (pmol/min/mg protein) 54.51±7.14 211.15±89.79 232.39±101.12"
+    },
+    {
+      "page": 22,
+      "element_type": "Text",
+      "text": "Km (µM) 0.932±.0130 1.334±0.836 0.579±0.363 1.4381±1.486 15.83±17.03 17.65±5.46 0.411±0.055 64.14±21.45 0.937±0.093"
+    }
+  ],
+  "extraction_finding": "Unstructured retained numeric tokens but fragmented/flattened row and column associations in Tables A.4/A.5. Both Unstructured and pypdf text omitted the leading zero from the CYP PND15 Km SD (.0130); the rendered source table reads 0.0130. The 9-row processed table is a manually checked transcription of the rendered original PDF page, not an automatic table parse.",
+  "archive_scan_finding": {
+    "pdf_page": 47,
+    "pypdf_text_characters": 0,
+    "status": "image-only scanned page; Ruzo et al. Figure 1 was visually reviewed, but no table-like values were transcribed because fast text extraction yielded no selectable text and PBO-specific meaning of figure values was not established"
+  },
+  "not_included": "No PBO co-exposure experiment or AO402 outcome is present in the EPA age-kinetics tables."
+}

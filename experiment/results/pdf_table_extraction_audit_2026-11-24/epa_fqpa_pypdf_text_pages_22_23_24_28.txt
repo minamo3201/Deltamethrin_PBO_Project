@@ -1,0 +1,315 @@
+===== PDF page 22 =====
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+  
+ 
+  
+    
+  
+ 
+ 
+   
+ 
+ 
+ 
+ 
+  
+  
+ 
+    
+    
+    
+ 
+ 
+  
+  
+  
+ 
+ 
+  
+ 
+ 
+ 
+ 
+    
+    
+    
+ 
+    
+    
+    
+flux of TRANS was significantly higher apical (AP) to basolateral (BL) direction compared 
+to the BL to AP direction. Papp value ratio was 0.64 (>1: efflux transportation; <1: influx 
+transportation; ~1: passive transportation), thus TRANS is transported by influx processes 
+and has limited GI absorption in vivo. 
+MRID 49916405: Deltamethrin: Determination of rates of metabolism of deltamethrin by 
+tissue preparations from 15, 21, and 90-day old rats 
+The objective of this study was to determine rates of metabolism of deltamethrin (DLM) by 
+liver microsome and cytosol preparations and by plasma preparations from male Sprague-
+Dawley rats aged 15, 21 and 90 days. The metabolism of DLM in liver microsome and 
+cytosol preparations was determined with target DLM substrate concentrations of 0.1, 0.3,1, 
+3 and 10 µM. Incubations with liver microsomes were performed in both the presence (to 
+determine metabolism by both CYP and CES enzymes) and absence (CES enzymes only) of 
+NADPH. Rates of metabolism of DLM by hepatic microsomal CYP enzymes were greater 
+than rates of DLM metabolism by microsomal CES enzymes. Liver microsome, liver cytosol 
+and plasma preparations CLint values for DLM metabolism were lowest in 15-day old rats 
+and greatest in 90-day old rats, demonstrating that the metabolism of DLM is impaired in 
+young rats compared to adults.  
+Table A.4. Average (±SD) kinetic data for total DLM 
+metabolism (CYP and CES enzymes) by liver microsomes 
+from 15, 21 and 90-day old rats 
+Age 
+Kinetic parameter 
+Clint 
+(µl/min/mg 
+protein) Km (µM) 
+Vmax (pmol/min/mg 
+protein) 
+PND15 67.29±15.73 1.062±0.249 69.59±14.34 
+PND21 225.55±77.68 1.089±0.628 214.27±70.07 
+PND90 503.26±109.75 0.631±0.340 292.70±99.35 
+Table A5. Average (±SD) kinetic data for DLM metabolism by CYP 
+and CES enzymes in liver microsomes from 15, 21 and 90-day old rats 
+Enzyme 
+Activity Age 
+Kinetic parameter 
+Clint 
+(µl/min/mg 
+protein) Km (µM) 
+Vmax 
+(pmol/min/mg 
+protein) 
+CYP Enzymes 
+PND15 59.96±12.94 0.932±.0130 54.51±7.14 
+PND21 185.30±66.19 1.334±0.836 211.15±89.79 
+PND90 438.92±90.58 0.579±0.363 232.39±101.12 
+CES Enzymes 
+PND15 11.10±1.89 1.4381±1.486 15.83±17.03 
+PND21 43.10±11.86 0.411±0.055 17.65±5.46 
+PND90 68.75±22.72 0.937±0.093 64.14±21.45 
+Page 22 of 30 
+
+===== PDF page 23 =====
+  
+ 
+  
+ 
+  
+  
+  
+ 
+ 
+  
+ 
+   
+ 
+    
+    
+  
+  
+ 
+    
+ 
+  
+ 
+   
+  
+ 
+  
+   
+  
+  
+ 
+ 
+   
+  
+ 
+    
+  
+  
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+MRID 49916404: Deltamethrin: comparison of rates of metabolism of deltamethrin by rat 
+hepatocytes and liver subcellular fraction 
+The objective of this study was to compare rates of metabolism of deltamethrin (DLM) in 
+male Sprague-Dawley rat (PND90) hepatocytes with rates of metabolism in liver microsomes 
+and cytosol. The metabolism of 0.05, 0.1, 0.3, and 1 µM DLM in rat hepatocytes and in liver 
+microsomes and cytosol was determined by loss of substrate with time of incubation. 
+Incubations with liver microsomes were performed in the presence of NADPH to determine 
+DLM metabolism by both cytochrome P450 (CYP) and carboxylesterase (CES) enzymes, 
+whereas incubations with liver cytosol were performed in the absence of NADPH (CES 
+enzymes only). Bifenthrin was used as the internal standard for analysis of DLM in rat 
+hepatocyte and liver microsome and cytosol incubate extracts. The mean (±SD) of unbound 
+CLint was 0.2045±0.0399 ml/min/1x106 viable cells, and the mean (±SD) affinity constant 
+was 3.8597±1.0544 Ka. Metabolism rates of DLM with the CRL liver microsome and 
+cytosol preparation varied from 1.14-1.68 fold, while metabolism rates of DLM with the LFR 
+liver microsome and cytosol preparation varied from 1.19-1.29 fold. With both liver 
+preparations, the rate of metabolism in the hepatocytes was similar to the rate of the 
+microsomes, suggesting that uptake into hepatocytes may not be a major factor in 
+determining the overall rate of in vivo metabolism of DLM in the rat. 
+MRID 49916403: Deltamethrin: development of a microassay to determine rates of 
+metabolism of deltamethrin by liver preparations from humans of various ages 
+The objective of this study was to develop a microassay for the metabolism of deltamethrin 
+(DLM) by human liver microsomal and cytosolic preparations. DLM metabolism was 
+determined by loss of substrate in incubations with human liver microsome and cytosol 
+preparations (150 donor pools). Incubations with human liver microsomes were performed in 
+the presence and absence of NADPH, but incubations with liver cytosol were performed in 
+the absence of NADPH only. This assay uses flat bottomed clear glass screw capped 1.5 ml 
+vials with separate incubations conducted for each time point in a shaking water bath at 37˚C. 
+For both human liver microsomes and cytosol, apparent CLint values decreased with 
+increasing protein concentration in the incubation mixtures. 
+MRID 49916402: Deltamethrin and cis- and trans- permethrin: studies on the kinetics of 
+deltamethrin and cis- and trans- permethrin metabolism by rat and human liver 
+microsomes 
+The objective of this study was to determine rates of metabolism of deltamethrin (DLM) and 
+cis- and trans-permethrin by rat and human liver microsomal preparations. In both rat and 
+human liver microsomes, rates of metabolism of DLM, CIS and TRANS decreased with 
+increasing microsomal protein concentration from 0.1 to 1.0 mg protein/ml incubation 
+mixture. DLM, CIS and TRANS exhibit nonspecific binding to liver microsomes, especially 
+at higher concentrations. 
+MRID 49916406: Determination of human hepatic CES1 and CES2 age-dependent 
+developmental expression patterns in postnatal ages birth to 18 years 
+Human CES1 and CES2 are expressed in both hepatic microsomal and cytosolic 
+compartments; moreover, this expression is dependent on age. Expression of both enzymes is 
+Page 23 of 30 
+
+===== PDF page 24 =====
+  
+ 
+ 
+  
+   
+  
+   
+ 
+  
+  
+ 
+  
+ 
+  
+ 
+      
+   
+   
+ 
+  
+ 
+   
+    
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+  
+  
+ 
+ 
+  
+  
+  
+ 
+ 
+ 
+ 
+lower among infants 3 weeks of age or less compared to older infants and children. 
+Furthermore, microsomal CES1 and cytosolic CES2 do not exhibit any additional age-related 
+differences. However, expression of microsomal CES2 and cytosolic CES1 is significantly 
+decreased in infants of 3 weeks of age to 6 years of age, suggesting major changes occur 
+during this developmental window. Microsomal and cytosolic CES1 have greater variance 
+(30- and 70-fold, respectively) compared to microsomal and cytosolic CES2 (11- and 8-fold, 
+respectively). Additionally, CES1 expression varies more than CES2 across age-groups. 
+When assessed independent of age or any other factors, race/ethnicity appeared to have an 
+association with microsomal CES1 and CES2 protein expression. Caucasians had greater 
+microsomal CES1 expression than those from African Americans, which had a greater 
+expression than Hispanics. Microsomal CES2 expression showed the same pattern as 
+microsomal CES1 expression. Cytosolic CES1 was also greater in Caucasians compared to 
+African Americans, but there was no difference in expression of cytosolic CES2. 
+MRID 49817603: Investigation of blood brain barrier transport of deltamethrin 
+The human brain microvessel endothelial cell line (hCMEC/D3) that displays many BBB 
+marker and most properties of brain endothelium in vivo. Experiments were conducted with a 
+substrate (Paclitaxel; PTX) and an inhibitor (Cyclosporine A; CSA) of the P-glycoprotein (P-
+gp) efflux transporter. DLM did not cause any change of PTX accumulation suggesting DLM 
+is not a P-gp inhibitor. P-gp does not mediate the efflux of DLM from human brain 
+endothelial cells. Uptake by hCMEC cells was dependent on the free fraction of DLM 
+available for transport. Influx transport of DLM is only functional at high free fraction of 
+DLM (~60%); however, at physiologically relevant human serum albumin (HAS) 
+concentrations and levels of unbound DLM (~10%), a linear passive diffusion process 
+occurs.  
+MRID 49840710: Toxicokinetic assessment of blood and tissue deltamethrin concentrations 
+following the administration of a single oral dose to 15-day-old pups 
+The objective of this study was to characterize the toxicokinetics (TK) of deltamethrin 
+(DLM) in 15-day-old Sprague-Dawley rats to obtain comprehensive plasma and tissue time-
+course concentration data to support PBPK modeling. DLM exhibited dose-dependent TK in 
+PND15 pups, as plasma levels increased with an increase in dose with a maximum 
+concentration (Cmax) at 2-4 hours. The half-life was similar for all doses (212-252 minutes). 
+The Cmax for the 0.25 and 0.5 mg/kg doses were proportional to dose; however, the Cmax for 
+the 0.1 mg/kg dose was lower than expected partially due to either lower GI absorption 
+and/or an increase in first pass metabolism. Oral clearance (Cl/F) ranged from 4.6-9.6 
+ml/min. Peak brain concentrations occurred 3-6 hours post-dosing and increased with an 
+increase in dose. The AUC ratio for the lowest dose was 0.29 indicating greater relative brain 
+exposure. Plasma concentrations at the mid- and high-dose groups were higher than brain 
+concentrations, suggesting saturation of uptake processes into the brain. Liver Cmax and AUC 
+increased disproportionately with dose; however, the half-lives were comparable for all 
+doses. 
+MRID 49840709: Toxicokinetic assessment of blood and tissue deltamethrin concentrations 
+following the administration of a single oral dose to 21-day-old pups 
+Page 24 of 30 
+
+===== PDF page 28 =====
+  
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+    
+  
+ 
+ 
+  
+ 
+  
+  
+  
+MRID 50600304: Deltamethrin: a study to determine the kinetics of metabolism of 
+deltamethrin in rat and human plasma, rat and human liver microsome and rat and 
+human liver cytosol 
+The purpose of this study was to assess the kinetics of metabolism of deltamethrin in human 
+and rat liver microsomes, human and rat liver cytosol and human and rat plasma. The human 
+tissue preparations were comprised of commercially available pools of liver microsome, liver 
+cytosol and plasma, while the rat tissue preparations were comprised of liver microsomes, 
+liver cytosol and plasma from male Sprague-Dawley rats (PND 15, 21, and 90). Cytochrome 
+P450 (CYP) and carboxylesterase enzymes (CES) were investigated as well as metabolism in 
+the presence of NADPH. CYP only metabolism was estimated by examining the difference 
+between with NADPH and without NADPH metabolic rates. 
+Deltamethrin was predominantly metabolized by CYP enzymes in all three ages of rat liver 
+assessed but was predominantly metabolized by CES enzymes in human liver microsomes. 
+Metabolism was highest in the 90-day rat liver microsomes, cytosol and plasma and lowest in 
+the 15-day rat liver microsomes, cytosol and plasma. In human liver microsomes, 
+metabolism was entirely due to CES enzymes, as rates could not be calculated for CYP 
+enzymes. 
+Page 28 of 30 

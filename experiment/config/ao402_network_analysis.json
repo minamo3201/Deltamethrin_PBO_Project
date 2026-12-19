@@ -1,0 +1,55 @@
+{
+  "analysis_id": "AO402 comparative evidence network",
+  "data_manifest": "data/submission_manifest_2026-11-23.csv",
+  "focus_pathways": [
+    "hsa00980",
+    "hsa00982",
+    "hsa04080",
+    "hsa04724",
+    "hsa04728",
+    "hsa05010",
+    "hsa05012",
+    "hsa05022"
+  ],
+  "focus_genes": [
+    "CYP2B6",
+    "CYP2C9",
+    "CYP2C19",
+    "CYP2D6",
+    "CYP3A4",
+    "CYP2J2",
+    "SCN1A",
+    "SCN2A",
+    "SCN3A",
+    "SCN8A",
+    "SCN9A",
+    "SCN10A",
+    "BDNF",
+    "CAMK2A",
+    "SHH",
+    "SMO"
+  ],
+  "core_common_cyp_assays": ["2283107", "2284391", "2284394", "2284395"],
+  "ambiguous_cyp_assays": ["2283113"],
+  "known_missing_pair": {
+    "assay_id": "2283108",
+    "chemical": "Deltamethrin",
+    "status": "not_returned_no_result",
+    "do_not_interpret_as_negative": true
+  },
+  "ctd_chemical_ids": {
+    "deltamethrin_qualified": "C017180",
+    "pbo": "D010882"
+  },
+  "exclude_cotreatment_from_single_agent_network": true,
+  "edge_style_map": {
+    "observed_or_registered": "solid",
+    "analyst_inference": "dashed",
+    "missing_or_unverified": "no_edge"
+  },
+  "outputs": {
+    "results_dir": "experiment/results",
+    "figures_dir": "experiment/figures",
+    "figure_dpi": 300
+  }
+}

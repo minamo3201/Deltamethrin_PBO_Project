@@ -1,58 +1,130 @@
-# Deltamethrin + PBO Neurotoxicity and Mixture Evidence Project
+# Deltamethrin + PBO: comparative AO402 evidence project
 
-## Project purpose
+## Research question
 
-This project curates traceable public evidence on deltamethrin, piperonyl butoxide (PBO), neurotoxicity, metabolism, related molecular targets and pathways, and possible mixture effects. Deltamethrin's voltage-gated sodium channel (VGSC) effects and PBO's cytochrome P450 (CYP) effects are tracked as distinct evidence streams. A possible interaction is a hypothesis to evaluate, not a conclusion established by the current collection.
+**To what extent can database and literature evidence explain the possibility that Deltamethrin and piperonyl butoxide (PBO) are each associated with the same adverse outcome, AO402 (decreased cognitive function)?**
 
-The project also aims to examine neurobehavioral and psychiatric outcomes and, where suitable data exist, individual differences in adverse effects. Animal behavioral findings, human observational associations, database annotations, and direct human clinical evidence must remain clearly distinguished. No association or prediction should be presented as causal proof.
+The project compares the compounds' target, gene/protein, assay, pathway, AOP, and outcome evidence. It separates source-recorded or directly measured findings from analyst inference and missing links. Demonstrating mixture synergy is not required; insect vector-control findings are not evidence of human neurotoxicity.
 
-## Current project status
+## Current status
 
-The repository contains source-specific collection scripts, curated CSV tables, identifier crosswalks, source-verification notes, collection status records, a data dictionary, and Korean research-scope/database guidance. Some records have been checked against primary database pages or PubMed abstracts; other entries remain provisional because the primary record, raw assay data, full text, or detailed experimental conditions were not available. See `data/processed/source_verification_2026-11-18.csv` and `data/processed/collection_status_2026-11-18.csv` before using a value.
+- Selected source extracts, source identifiers, collection status, correction notes, and the GitHub data allowlist are available under `data/`. The full local collection is larger; `data/submission_manifest_2026-11-23.csv` identifies the selected GitHub subset and explains excluded files.
+- AO402 comparison tables and a 102-row extended network edge ledger have been generated. The ledger classifies 94 solid, 4 dashed, and 4 unverified candidate rows. A source-key audit matched all 94 solid rows to retained extracts or reviewed citation records.
+- The comparison identifies paired PubChem CYP assay records for CYP2C9, CYP2D6, and CYP2C19, and CTD gene-symbol overlaps SHH and SMO. CTD identity/species caveats and assay-specific discordance remain visible; shared records do not establish a chemical-chemical interaction or an AO402 mechanism.
+- AOP-Wiki records contain six registered KERs for AOP442 and no registered KERs for AOP489 in the reviewed extract. KEGG links represent gene membership, not chemical-induced pathway change.
+- The current network set has seven v3 Matplotlib figure concepts (PNG/PDF/SVG); the additional EPA age plot has its own PNG/PDF/SVG reproducibility check. Legacy figures remain preserved. The dated verifiers record deterministic reruns in this environment.
+- Solar Pro 4 independently authored the report in a clean local test copy on 2026-12-05; a separate local build reproduction on 2026-12-07 passed QA with an 18-page PDF. The latest verified source snapshot, DOCX, PDF, and QA JSON are in `report/generated_solar_20261207_02/` (`status: PASS`). These are local independent-reproduction results; a fresh GitHub-clone reproduction has not yet been performed. See `experiment/results/model_report_generation_comparison_2026-12-04.md` and the dated run record for the execution details. `skill/evidence-report/SKILL.md` remains the controlling Solar Pro 4/Solar Mini 4.5 report entry point.
+- The 2026-12-14 independent test copy contains an incomplete saved Solar Pro 4 draft. Two 2026-12-18 Solar Pro 4 `max` continuation attempts stopped before rendering: the first failed official source preflight, and the second stopped after repeated PowerShell command-syntax errors without editing the source. Neither produced DOCX, PDF, or QA JSON; the 2026-12-07 PASS artifacts remain the latest verified report. See `experiment/results/model_report_generation_comparison_2026-12-04.md`. `max` remains unvalidated.
 
-The current collection supports provenance review and exploratory cross-database linking. It does not yet contain a completed comparative analysis, generated figures, a final English report, or evidence sufficient to conclude that deltamethrin plus PBO causes synergistic neurotoxicity in humans. Mosquito/vector-control efficacy findings are not evidence of human toxicological synergy.
+## Model context and reasoning profile
 
-## Repository structure
+Read the installed OpenCode/Upstage catalog before a report run with `opencode.cmd models upstage --verbose`. At the 2026-12-18 check, OpenCode 1.19.6 listed the following metadata:
 
-```text
-data/
-  raw/            Selected source extracts and literature-transcribed seed data (CSV/Excel may be committed)
-  processed/      Curated tables, verification records, status tables, and cross-database links
-  metadata/       Data dictionary
-experiment/
-  scripts/        Data collection/curation scripts
-  notebooks/      Planned exploratory and comparative analyses
-  results/        Planned analysis outputs
-  figures/        Planned visualizations
-skill/            Research scope, database guidance, and report-writing constraints
-report/           Final English report deliverables (up to 20 pages, DOCX/PDF)
+| Model ID | Context limit | Maximum output | Reasoning variants |
+|---|---:|---:|---|
+| `upstage/solar-pro4` | 524,288 tokens | 131,072 tokens | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
+| `upstage/solar-mini-4-5` | 524,288 tokens | 131,072 tokens | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
+
+The context is shared by input and output; reasoning tokens count toward output. `max` selects reasoning effort and does not set the output-token cap. These model limits are separate from account request quotas. The stored December 5, 7, and 14 sessions do not record a reasoning variant; treat their setting as unknown. The December 18 continuation test selects Solar Pro 4 with `max` and must be described as an experiment until the official build and QA pass.
+
+OpenCode 1.19.6 accepts an explicit model and reasoning variant on `run`; for the current saved-draft continuation, use the existing session in targeted-revision mode and set the model and variant outside the report prompt:
+
+```powershell
+opencode.cmd run --dir . --session <existing-session-id> --agent build --model upstage/solar-pro4 --variant max "Continue the saved report with only the listed targeted corrections."
 ```
 
-## Evidence and interpretation rules
+Explicitly request only the listed corrections to the saved `report/ao402_report_source.md`; do not use the new-report prompt for a targeted revision. Record the actual model, variant, source hashes, output files, and QA result in the dated run log. If an API request limit occurs, stop and preserve the manuscript; do not repeat the call in a loop.
 
-- Preserve source values and raw files. Record database/record identifiers, access dates, source URLs, species, models, assay conditions, endpoints, units, evidence type, and limitations where available.
-- Distinguish primary-verified database records, abstract/full-text reported values, secondary-source values, project interpretations, and unavailable data. Never fill gaps with invented values.
-- Link chemicals to targets, proteins, genes, pathways, and publications through explicit identifiers and record the basis for each join. An identifier match or pathway membership alone does not prove a chemical effect.
-- Do not pool results across species, cell models, assays, exposure routes, or endpoints without a justified method. Keep insect vector-control outcomes separate from mammalian neurotoxicity.
-- Assess mixture interaction only when relevant single-agent and combination data support a defined interaction method. A larger combination response alone is not sufficient to establish synergy.
-- For mental-health and individual-difference questions, state whether evidence is animal behavior, human observational association, or direct clinical evidence. Do not treat depressive-like or anxiety-like animal behavior as a psychiatric diagnosis.
+## Repository map
 
-## Workflow and reproducibility
+| Location | Role |
+|---|---|
+| `data/raw/` | Selected source snapshots retained for direct record review; large or superseded local collections are excluded from GitHub. |
+| `data/processed/` | Curated database extracts, identifiers, evidence rows, verification/audit tables, and correction records. |
+| `data/metadata/` | Data dictionary and file/field descriptions. |
+| `data/submission_manifest_2026-11-23.csv` | GitHub include/exclude list with file sizes, reasons, source URLs, and reacquisition notes. |
+| `experiment/config/` | Explicit analysis scope, pathway/gene selection, and evidence-display rules. |
+| `experiment/scripts/` | Local-data analysis, edge-source audit, Matplotlib generation, validation, and reproducibility scripts. |
+| `experiment/results/` | Derived comparison tables, summaries, expanded edge ledger, source audit, and dated process log. |
+| `experiment/figures/` | Legacy figures and current report-ready PNG/PDF/SVG figure set. |
+| `skill/` | Research scope, database-use scope, evidence rules, and Solar Pro 4 report instructions. |
+| `report/` | Canonical source and generator/QA scripts are under `report/`; the latest verified Solar Pro 4 outputs are in `report/generated_solar_20261207_02/`. New runs use `report/generated_solar_<unique-run-id>/`. |
 
-1. Follow `skill/research_scope.md` and `skill/database_guide.md` to define scope, evidence types, and source-specific searches.
-2. Keep selected database extracts in `data/raw/`. CSV and Excel extracts are allowed in the repository; large database dumps, archives, credentials, and personal/local files are excluded by `.gitignore`.
-3. Curate and link records in `data/processed/` without overwriting raw source values. Use `data/metadata/data_dictionary.md` and the dated source-verification/status files.
-4. Place analysis scripts/notebooks in `experiment/`, with inputs, parameters, software versions, outputs, and limitations recorded so another reviewer can follow the analysis. Use matplotlib for report figures where appropriate.
-5. Write the final report in English, within 20 pages, using the project guidance in `skill/`. The report should explain the databases, cross-database linking, evidence supporting or weakening candidate combinations, uncertainty, and source limitations.
+See [`skill/database_usage_scope.md`](skill/database_usage_scope.md) for which databases are core analysis inputs, supporting context, screened-only, or not currently used.
 
-The final report is intended to be generated by Solar Pro 4 from the repository's `skill/`, `data/`, and `experiment/` materials. Exact prose reproduction is not required, but the data and documented analysis should support the same main evidence flow and should not reverse the report's conclusions.
+## Evidence interpretation
 
-## Collection scripts and dependencies
+- **Solid:** a source database relationship, registered AOP KER, or directly measured/reported endpoint, limited to what that source measured or recorded. A solid epidemiologic association is not proof of causality.
+- **Dashed:** an analyst-proposed conceptual bridge. The AO402 map uses dashed links to align measured cognitive/developmental endpoints with the AO402 concept; these are not registered KERs or causal proof.
+- **No edge:** missing, unavailable, ambiguous, or unverified relationships. Absence of an assay row is not a negative result.
+- AID 2283108 has a PBO result and no returned Deltamethrin result. AID 2283113 is excluded from strict common-active counts due to target/SID ambiguity.
+- CTD C017180 is a qualified decamethrin mapping, not an unqualified stereospecific Deltamethrin identity. SHH records differ by species; SMO has selected mouse records for both chemicals, but not from the same experiment.
+- CYP, SHH, or SMO records are not directly connected to AO402 by the available evidence. Do not infer a CYP-to-cognition pathway from target overlap or pathway membership.
+- Deltamethrin animal behavioral findings, Nav-channel measurements, PBO prenatal observational findings, in-vitro assays, and database annotations are distinct evidence classes and must not be pooled.
 
-`experiment/scripts/collect_public_data.py` and `experiment/scripts/collect_database_expansion.py` use only Python standard-library modules (`csv`, `datetime`, and `pathlib`). They do not require third-party Python packages and do not make live API requests; they write the fixed, manually curated rows defined in the scripts. Re-running them can overwrite some existing CSV outputs, so review the target files before execution. This repository does not currently provide a full analysis/visualization pipeline.
+## Reproduce from a GitHub checkout
 
-`requirements.txt` is intentionally empty because no third-party dependency is currently used by the collection scripts. Add a package only when an analysis script imports it, and pin a version only after it has been installed and verified in the project environment.
+Run from the repository root. Current analyses use the checked-in allowlisted data and make no network requests. Python 3.12 is required; `requirements.txt` includes the verified plotting and report-rendering dependencies.
 
-## Submission scope
+```powershell
+# Create the environment once, then install repository packages.
+python -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-The intended final submission consists of this GitHub repository and an English report (DOCX or PDF, maximum 20 pages). This repository is still in the evidence-collection and verification stage; analysis comparisons, visualizations, and final report remain to be completed. Do not treat this README as the final scientific report.
+# Rebuild the source-backed comparison, audit solid edges, and render current v3 evidence figures.
+& .\.venv\Scripts\python.exe experiment/scripts/analyze_ao402_networks.py
+& .\.venv\Scripts\python.exe experiment/scripts/audit_ao402_solid_edges.py
+& .\.venv\Scripts\python.exe experiment/scripts/prepare_ao402_mixture_metabolism_evidence_v2.py
+& .\.venv\Scripts\python.exe experiment/scripts/create_ao402_mixture_figure_set_v3.py
+& .\.venv\Scripts\python.exe experiment/scripts/verify_ao402_mixture_figure_reproducibility_v3.py
+
+# Rebuild and verify the EPA rat age CYP/CES plot (mean 짹 source-reported SD).
+& .\.venv\Scripts\python.exe experiment/scripts/plot_epa_age_cyp_ces_metabolism.py
+& .\.venv\Scripts\python.exe experiment/scripts/verify_age_cyp_ces_plot_reproducibility.py
+
+# Refresh the GitHub file list and validate all required inputs, evidence, plots, and audit records.
+powershell -ExecutionPolicy Bypass -File experiment/scripts/build_data_submission_manifest.ps1
+powershell -ExecutionPolicy Bypass -File experiment/scripts/validate_ao402_submission.ps1
+
+# Test report rendering/QA structure only; outputs are temporary fixtures, not a report draft.
+& .\.venv\Scripts\python.exe -m unittest report.scripts.test_report_pipeline -v
+```
+
+If `python` is not on `PATH`, use the installed Python 3.12 executable for the one-time virtual-environment creation. The age-plot verifier hashes PNG/PDF/SVG after two runs and checks the six plotted CYP/CES rows and SD values against the EPA Table A.5 processed extract. The mixture figure verifier checks the v3 output hashes and evidence edge classifications. These are deterministic reruns in the current environment, not an independent-machine test. The optional PDF extraction audit has separate dependencies and is documented in `experiment/README.md`; normal analysis and report drafting use the checked-in processed table and do not need Unstructured.
+
+`requirements.txt` lists `matplotlib`, `python-docx`, `reportlab`, `pypdf`, and `Pillow`; only versions verified in the project are pinned. Package installation requires PyPI access or cached wheels. The report renderer creates PDF directly from the canonical Markdown source; LibreOffice, Microsoft Word, Pandoc, and network access are not required at render time.
+
+## Solar report generation
+
+The controlling workflow is [`skill/evidence-report/SKILL.md`](skill/evidence-report/SKILL.md). Open this repository in OpenCode 1.19.6, select Solar Pro 4 or Solar Mini 4.5, attach the complete `skill/` folder, and enter only this prompt: "skill/ ?대뜑??吏移⑥뿉 ?곕씪 理쒖쥌 蹂닿퀬?쒕? ?묒꽦??以?". The `build` agent must expose OpenCode's standard `read`, `write`, `edit`, and `bash` tools. Use `read` as a separate tool call; do not invoke it from inside Bash. The selected model performs the full report workflow without another user prompt.
+
+For a clean checkout, install the listed Python dependencies once before report drafting:
+
+```powershell
+py -3.12 -m pip install -r requirements.txt
+```
+
+The selected model follows the Skill's order: use Bash to create the source-linked evidence brief, read the brief and required repository records with OpenCode `read`, write the complete English Markdown manuscript to `report/ao402_report_source.md` with OpenCode `write`, run the existing structural tests and report builder with Bash, then read QA diagnostics and correct the canonical source with `write` or `edit` if needed. In the report's reproducibility note, name the exact model or models actually used and distinguish initial drafting from later editing. DOCX and PDF continue to come from the same Markdown source. Each build uses a new `report/generated_solar_<unique-run-id>/` directory and must contain the source snapshot, DOCX, PDF, and QA JSON with `status: PASS`. Do not use a temporary manuscript path or change data, evidence, or QA criteria.
+
+For manual build and regression verification from the repository root:
+
+```powershell
+py -3.12 report/scripts/prepare_report_inputs.py
+py -3.12 -m unittest report.scripts.test_report_pipeline report.scripts.test_prepare_report_inputs -v
+py -3.12 report/scripts/build_report.py --source report/ao402_report_source.md --out-dir report/generated_solar_<unique-run-id>
+```
+
+The renderer creates matching DOCX/PDF exports and QA JSON; LibreOffice, Word, Pandoc, or network access are not required at render time. Provider credentials remain in the user's OpenCode configuration.
+
+## EPA age-related metabolism figure
+
+The latest report-ready age plot uses EPA MRID 49916405 Table A.5 (rat liver microsomes; PND15/21/90; Deltamethrin alone) and displays the source-reported mean 짹 SD for CYP and CES. Rebuild and verify it from the repository root:
+
+```powershell
+& .\.venv\Scripts\python.exe experiment/scripts/plot_epa_age_cyp_ces_metabolism.py
+& .\.venv\Scripts\python.exe experiment/scripts/verify_age_cyp_ces_plot_reproducibility.py
+powershell -ExecutionPolicy Bypass -File experiment/scripts/build_data_submission_manifest.ps1
+powershell -ExecutionPolicy Bypass -File experiment/scripts/validate_ao402_submission.ps1
+```
+
+The verifier compares PNG/PDF/SVG SHA-256 hashes across two runs and checks all six plotted means and SDs against the processed EPA table. Interpret this as rat Deltamethrin-alone metabolism only; it is not human age evidence, PBO interaction evidence, or an AO402 measure.

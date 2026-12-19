@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "run_date": "2026-11-24",
+  "python": "3.12.10",
+  "matplotlib": "3.11.2",
+  "input": "data/processed/epa_deltamethrin_age_kinetics_mrid49916405_2026-11-24.csv",
+  "input_sha256": "d1066d31a89e851f8e261edf73b2c883ffa3120790cd80c640e11a8fd0430cf8",
+  "source_rows_plotted": 6,
+  "source_scope": "EPA 2019 FQPA/CAPHRA MRID 49916405 Table A.5; Rattus norvegicus liver microsomes; PND15/21/90; Deltamethrin alone",
+  "error_bars": "reported standard deviations",
+  "output_count": 3,
+  "byte_identical_across_two_runs": true,
+  "outputs_sha256": {
+    "experiment/figures/ao402_rat_age_cyp_ces_metabolism_v1.png": "d89e9f64c8f097db85e09eb96cefac784ae21b2e38a8ffb48daf5997775821cc",
+    "experiment/figures/ao402_rat_age_cyp_ces_metabolism_v1.pdf": "4be4899e8b67429d0850cfe250711a3791e6840fd215d830a50ea091749b2c57",
+    "experiment/figures/ao402_rat_age_cyp_ces_metabolism_v1.svg": "4342f777b511fc58433d812d553ead77be36c237826e16bee6e82c4841a2646f"
+  },
+  "scope_limit": "Local deterministic reproduction; not human metabolism, PBO co-exposure, or AO402 evidence."
+}

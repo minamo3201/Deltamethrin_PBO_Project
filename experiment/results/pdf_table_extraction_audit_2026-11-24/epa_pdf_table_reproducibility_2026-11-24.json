@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "run_date": "2026-11-24",
+  "python": "3.12.10",
+  "unstructured": "0.27.37",
+  "unstructured_inference": "1.6.17",
+  "pypdf": "7.1.1",
+  "pypdfium2": "5.15.2",
+  "runs": 2,
+  "artifact_count": 11,
+  "byte_identical_across_runs": true,
+  "manually_verified_kinetic_rows": 9,
+  "source_page_table_review": "EPA FQPA PDF page 22, Tables A.4/A.5; visually compared to rendered original",
+  "unstructured_scope": "local fast parser only; no hosted API; table row/column associations required manual visual verification",
+  "outputs_sha256": {
+    "data/processed/epa_deltamethrin_age_kinetics_mrid49916405_2026-11-24.csv": "d1066d31a89e851f8e261edf73b2c883ffa3120790cd80c640e11a8fd0430cf8",
+    "data/processed/epa_deltamethrin_metabolism_mrid_summaries_2026-11-24.csv": "55c8e19d4a6e40b1dc50640ea557e2a9ada2c4a20a2fa96ffa36a5dde207a2bf",
+    "data/processed/ao402_mixture_metabolism_source_manifest_2026-11-24_v3.csv": "432a7f8c7f8ebf5c255b8f1782d03cc4d8c51ed24e5ff53f6b0732c7921eeee1",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_unstructured_elements_pages_22_23_24_28.json": "b74796116882ae31b76ae867233bc2365bd3924b17cc5545f75e2f8ce3575dc9",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_pypdf_text_pages_22_23_24_28.txt": "e8f7cb35e5de34f4dc47946b42f9574ef3d7db6d320e1a40241be3edd7f8d0f7",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_pdf_table_extraction_audit.json": "302648ec27921a56749772c498028e29e20659bdbc3c76dc72aa22e3f781b81f",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_page_22.png": "32f4ca202f4de91e46709325aca888368d0a4f5e8808144d7ebd4715cb012571",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_page_23.png": "64ffb5ba68f4d0fbad779049507eaa23bf8b0af027e43e1f85fd92afe5d0bdcc",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_page_24.png": "633ffcc007e01265051a7ec5be220f454b8573e2eb760e7ea80f8f75df7b1237",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_fqpa_page_28.png": "a75261b639438e740390841dc91f1b6ac30ccc122dd36ab5d908b21f86bdbcfe",
+    "experiment/results/pdf_table_extraction_audit_2026-11-24/epa_archive_page_47.png": "2d039ba1afab0d561f6466a728fc6f388c33756bd052a7e82455c504731b9145"
+  },
+  "scope_limit": "Deterministic local reproduction and source-page transcription checks; not independent-environment reproduction or primary MRID raw-data validation."
+}

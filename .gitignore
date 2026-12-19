@@ -101,3 +101,66 @@ temp/
 
 # Raw data policy: curated CSV/Excel source extracts are allowed in GitHub.
 # Continue excluding database dumps, archives, credentials and local-personal files above.
+
+# GitHub first-submission scope: keep local source snapshots and processed working
+# files, but track only the AO402 evidence subset listed in data/submission_manifest_2026-11-23.csv.
+# These rules do not delete any local files.
+/data/raw/*
+!/data/raw/source_snapshots_2026-11-23/
+/data/raw/source_snapshots_2026-11-23/*
+!/data/raw/source_snapshots_2026-11-23/ao402_review/
+/data/raw/source_snapshots_2026-11-23/ao402_review/*
+!/data/raw/source_snapshots_2026-11-23/ao402_review/pubchem_assays/
+!/data/raw/source_snapshots_2026-11-23/ao402_review/pubchem_assays/*.csv
+!/data/raw/source_snapshots_2026-11-23/chembl_api_ao402/
+!/data/raw/source_snapshots_2026-11-23/chembl_api_ao402/*.json
+
+/data/processed/*
+!/data/processed/ao402_chembl_activity_audit_2026-11-23.csv
+!/data/processed/ao402_ctd_neuro_metabolism_records_2026-11-23.csv
+!/data/processed/ao402_ctd_pmid_resolution_audit_2026-11-23.csv
+!/data/processed/ao402_cyp_aop_directness_audit_2026-11-23.csv
+!/data/processed/ao402_data_dictionary_2026-11-23.md
+!/data/processed/ao402_deltamethrin_pbo_mixture_literature_audit_2026-11-23.csv
+!/data/processed/ao402_evidence_audit_notes_2026-11-23.md
+!/data/processed/ao402_evidence_edges_2026-11-23.csv
+!/data/processed/ao402_followup_manifest_2026-11-23.csv
+!/data/processed/ao402_pubchem_assay_results_2026-11-23.csv
+!/data/processed/ao402_pubchem_cyp_common_assay_audit_2026-11-23.csv
+!/data/processed/aopwiki_ao402_nodes_2026-11-23.csv
+!/data/processed/aopwiki_ao442_aop489_ker_2026-11-23.csv
+!/data/processed/clinpgx_cyp2c19_2026-11-18.csv
+!/data/processed/collection_correction_log_2026-11-23.csv
+!/data/processed/dbsnp_metabolism_variants_2026-11-18.csv
+!/data/processed/kegg_chemical_id_links_2026-11-18.csv
+!/data/processed/kegg_pathway_context_2026-11-18.csv
+!/data/processed/kegg_pathway_genes_rest_2026-11-19.csv
+!/data/processed/kegg_pathway_metadata_corrected_2026-11-19.csv
+!/data/processed/public_evidence_curated.csv
+!/data/processed/reactome_expanded.csv
+!/data/processed/string_ids_2026-11-18.csv
+!/data/processed/string_network_2026-11-18.csv
+!/data/processed/uniprot_expanded.csv
+
+
+# Current 2026-11-24 project evidence needed for mixture-metabolism and EPA age analyses.
+!/data/raw/source_snapshots_2026-11-24/
+/data/raw/source_snapshots_2026-11-24/*
+!/data/raw/source_snapshots_2026-11-24/mixture_metabolism/
+/data/raw/source_snapshots_2026-11-24/mixture_metabolism/*
+!/data/raw/source_snapshots_2026-11-24/mixture_metabolism/WHO_IPCS_EHC97_Deltamethrin_1990.html
+!/data/raw/source_snapshots_2026-11-24/mixture_metabolism/US_EPA_Deltamethrin_Ruzo_archive_PC097805.pdf
+!/data/raw/source_snapshots_2026-11-24/mixture_metabolism/US_EPA_2019_Pyrethroid_FQPA_CAPHRA.pdf
+
+!/data/processed/ao402_cyp_mixture_metabolism_evidence_2026-11-24_v2.csv
+!/data/processed/ao402_mixture_metabolism_source_manifest_2026-11-24_v2.csv
+!/data/processed/ao402_mixture_metabolism_source_manifest_2026-11-24_v3.csv
+!/data/processed/epa_deltamethrin_age_kinetics_mrid49916405_2026-11-24.csv
+!/data/processed/epa_deltamethrin_metabolism_mrid_summaries_2026-11-24.csv
+
+# Local remnants of the retired OpenCode auto-capture/MCP workflow.
+.opencode/plugins/*.disabled
+.opencode/mcp/ao402_report_writer.py
+report/scripts/opencode_report_autocapture.py
+report/scripts/test_opencode_report_autocapture*
+report/scripts/test_opencode_report_writer.py

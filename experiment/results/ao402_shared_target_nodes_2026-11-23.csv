@@ -1,0 +1,17 @@
+﻿gene_symbol,deltamethrin_ctd_direct_rows,pbo_ctd_direct_rows,ctd_same_species_direct_overlap,deltamethrin_pubchem_assays,pbo_pubchem_assays,paired_active_aids,ambiguous_aids,shared_node_class,common_gene_node
+BDNF,24,0,False,,,,,chemical-specific or no strict shared evidence,False
+CAMK2A,1,0,False,,,,,chemical-specific or no strict shared evidence,False
+CYP2B6,4,0,False,,,,,chemical-specific or no strict shared evidence,False
+CYP2C19,1,0,False,2283113; 2284395,2283113; 2284395,2284395,2283113,PubChem paired active assay target; ambiguous assay annotation retained separately,True
+CYP2C9,1,0,False,2284391,2283108; 2284391,2284391,,PubChem paired active assay target,True
+CYP2D6,1,0,False,2283107; 2284394,2283107; 2284394,2283107; 2284394,,PubChem paired active assay target,True
+CYP3A4,5,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN10A,11,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN1A,2,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN2A,8,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN3A,5,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN4A,1,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN8A,6,0,False,,,,,chemical-specific or no strict shared evidence,False
+SCN9A,1,0,False,,,,,chemical-specific or no strict shared evidence,False
+SHH,1,2,False,,,,,CTD direct gene-symbol overlap,True
+SMO,1,6,True,,,,,CTD direct gene-symbol overlap; CTD same-species direct overlap,True

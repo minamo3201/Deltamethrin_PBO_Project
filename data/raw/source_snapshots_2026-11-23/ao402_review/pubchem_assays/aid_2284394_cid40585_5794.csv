@@ -1,0 +1,10 @@
+﻿PUBCHEM_RESULT_TAG,PUBCHEM_SID,PUBCHEM_CID,PUBCHEM_EXT_DATASOURCE_SMILES,PUBCHEM_ACTIVITY_OUTCOME,PUBCHEM_ACTIVITY_SCORE,PUBCHEM_ACTIVITY_URL,PUBCHEM_ASSAYDATA_COMMENT,AC50,HITC,BMD
+RESULT_TYPE,,,,,,,,FLOAT,FLOAT,FLOAT
+RESULT_DESCR,,,,,,,,Concentration at which compound exhibits 50% of its maximal predicted change in response,"Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction.",Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response.
+RESULT_UNIT,,,,,,,,MICROMOLAR,,MICROMOLAR
+RESULT_IS_ACTIVE_CONCENTRATION,,,,,,,,TRUE,,
+789,528257878,5794,CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2,Active,,https://comptox.epa.gov/dashboard/chemical/invitrodb/DTXSID1021166,,9.4304,1,3.14484
+3905,528252443,40585,CC1([C@H]([C@H]1C(=O)O[C@H](C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Br)Br)C,Active,,https://comptox.epa.gov/dashboard/chemical/invitrodb/DTXSID8020381,,59.4224,0.996159,86.8126
+8594,528252442,40585,CC1([C@H]([C@H]1C(=O)O[C@H](C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)C=C(Br)Br)C,Active,,https://comptox.epa.gov/dashboard/chemical/invitrodb/DTXSID8020381,,0.000147129,0.981126,0.000620421
+9665,528257877,5794,CCCCOCCOCCOCC1=CC2=C(C=C1CCC)OCO2,Active,,https://comptox.epa.gov/dashboard/chemical/invitrodb/DTXSID1021166,,7.98262,1,2.94192
+

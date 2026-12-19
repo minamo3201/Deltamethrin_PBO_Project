@@ -1,0 +1,4 @@
+﻿target_gene,deltamethrin_assay_ids,pbo_assay_ids,strict_paired_active_assay_ids,ambiguous_assay_ids_excluded_from_strict_overlap,deltamethrin_active_rows,deltamethrin_inactive_rows,pbo_active_rows,pbo_inactive_rows,target_overlap_class,interpretation
+CYP2C19,2283113; 2284395,2283113; 2284395,2284395,2283113,3,1,3,0,shared_active_assay_target,Assay hit is specific to the listed assay; does not establish in-vivo enzyme inhibition or AO402 causality.
+CYP2C9,2284391,2283108; 2284391,2284391,,2,0,3,0,shared_active_assay_target,Assay hit is specific to the listed assay; does not establish in-vivo enzyme inhibition or AO402 causality.
+CYP2D6,2283107; 2284394,2283107; 2284394,2283107; 2284394,,3,0,3,0,shared_active_assay_target,Assay hit is specific to the listed assay; does not establish in-vivo enzyme inhibition or AO402 causality.

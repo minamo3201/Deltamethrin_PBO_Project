@@ -1,0 +1,6 @@
+﻿node,evidence_source,record_ids,deltamethrin_evidence,pbo_evidence,same_assay_active_for_both,same_species,uncertainty,interpretation
+CYP2C9,PubChem BioAssay,AID 2284391,Active,Active,yes,human assay metadata,AID 2283108: PBO result only; DLT no returned result,Same AID has Active records for each compound; not chemical interaction evidence.
+CYP2D6,PubChem BioAssay,AID 2283107; AID 2284394,Active,Active,"yes, in each listed AID",human target; distinct assay systems,Assay/model details differ,"Assay overlap across compounds, not a shared biological experiment."
+CYP2C19,PubChem BioAssay,AID 2284395,Active,Active,yes,human assay metadata,AID 2283113 ambiguous and excluded,AID 2284395 supports same-assay active calls.
+SHH,CTD,CTD chemical-gene rows,recorded under C017180,recorded,not applicable,no: mouse vs human,"C017180 is decamethrin, qualified mapping",Symbol-level CTD overlap only; species differ.
+SMO,CTD,CTD chemical-gene rows,recorded under C017180,recorded,not applicable,mouse records for both,Not the same experiment; C017180 mapping qualified,"Species-matched symbol overlap, not same-study confirmation."

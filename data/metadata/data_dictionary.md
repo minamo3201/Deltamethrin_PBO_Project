@@ -30,6 +30,9 @@
 | `relation_operator` | 권장 | 원자료 연산자(`<`, `>`, `=`, `~` 등). |
 | `response_direction` | 권장 | 증가/감소/불변/활성/비활성/불확정 등 원자료가 지원하는 방향. |
 | `evidence_type` | 필수 | `direct_experiment`, `database_curated`, `computational_prediction`, `review_claim`, `other` 중 하나. |
+| `relationship_status` | 필수 | `observed/database_record`, `reported_literature`, `inference`, `missing/unverified` 중 하나. 기록된 DB 연계와 직접 실험은 실제 주장 수준에 맞춰 구분한다. |
+| `edge_style` | 필수 | 네트워크 표시 규칙: 관측·DB 기록은 `solid`, 분석자 추론은 `dashed`, 미확인·미수집은 `no_edge`. `no_edge`는 음성 결과를 의미하지 않는다. |
+| `missingness_status` | 권장 | `negative/inactive`, `not_found_in_query`, `not_collected`, `access_failed`, `not_reported`, `not_applicable` 등을 구별한다. |
 | `doi` | 필수 | 논문 DOI. 존재하지 않거나 연결 문헌이 없는 경우 `NA`; DOI 대신 확인된 인용은 PMID/URL 필드에 둔다. |
 | `pmid` | 권장 | PubMed ID. |
 | `citation` | 필수 | 저자, 제목, 저널, 연도 또는 데이터베이스 레코드 출처를 식별할 인용. |
@@ -45,4 +48,4 @@
 - 종, 실험 모델, assay가 서로 다른 결과는 각각 별도 행으로 보존한다.
 - `NR`, `NA`, `Not found`의 의미를 구분하고 빈 문자열에 결측 의미를 맡기지 않는다.
 - 병용 자료는 각 물질의 정체성, 역할, 농도·단위 및 처리 순서를 식별할 수 있어야 한다.
-- 상승작용 여부는 원자료에 보고된 결과와 프로젝트의 후속 분석값을 구분해 저장한다. 단순 병용 효과를 상승작용으로 재명명하지 않는다.
+- 프로젝트의 주 질문은 Deltamethrin과 PBO 각각의 AO402 관련 근거 및 공통/상이 경로 비교다. 혼합 상승작용은 필수 목표가 아니라 직접 근거가 있을 때의 보조 질문이다. 원자료 보고와 프로젝트 분석값을 분리하고, 단순 병용 효과를 상승작용으로 재명명하지 않는다.

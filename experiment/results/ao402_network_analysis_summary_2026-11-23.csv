@@ -1,0 +1,14 @@
+﻿metric,value,interpretation
+CTD selected rows,84,84 selected from official focal accession extract; 3 co-treatment rows remain excluded from single-agent links.
+CTD Deltamethrin direct rows,73,CTD accession C017180 is decamethrin/CAS 52820-00-5; retain qualified chemical identity mapping.
+CTD PBO direct rows,8,PBO accession D010882.
+CTD direct shared gene symbols,SHH; SMO,Symbol overlap only; inspect species and direction before treating as shared biological effect.
+CTD same-species direct shared genes,SMO,Requires direct records for both chemicals and at least one overlapping species.
+PubChem strict paired active CYP target genes,CYP2C19; CYP2C9; CYP2D6,Common assayed targets; AID 2283113 excluded from strict overlap because target annotation and DLT SID calls conflict.
+PubChem strict paired active assay IDs,2283107; 2284391; 2284394; 2284395,Same assay IDs report active hits for each chemical; not in-vivo inhibition or AO402 evidence.
+PubChem neuronal assay endpoints without gene target,6,"These are observed assay endpoint records, not gene/protein target relationships; retained as endpoint edges in the extended ledger."
+AID 2283108 Deltamethrin,not_returned_no_result,"PBO has a result; Deltamethrin is missing, not inactive. This pair was excluded from common-assay overlap."
+AOP-Wiki event rows,13,AO402 is listed in both AOP442 and AOP489.
+AOP442 registered KER rows,6,Only listed AOP442 KERs are drawn as solid arrows.
+AOP489 registered KER rows,0,No KER arrows are drawn for AOP489.
+Direct Deltamethrin+PBO cognitive comparison,not identified in selected literature records,PMID 23299193 tested the mixture in rats but did not measure cognition; mixture synergy is not the project success criterion.

@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="497.34pt" height="688.32pt" viewBox="0 0 497.34 688.32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>AO402 figure generator</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 688.32 
+L 497.34 688.32 
+L 497.34 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 127.939091 193.314142 
+Q 127.939091 198.977114 127.939091 202.627626 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 197.427626 
+L 127.939091 202.627626 
+L 125.339091 197.427626 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 127.939091 262.198342 
+Q 127.939091 267.861314 127.939091 271.511826 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 266.311826 
+L 127.939091 271.511826 
+L 125.339091 266.311826 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 127.939091 331.082542 
+Q 127.939091 336.745514 127.939091 340.396026 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 335.196026 
+L 127.939091 340.396026 
+L 125.339091 335.196026 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 127.939091 399.966742 
+Q 127.939091 405.629714 127.939091 409.280226 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 404.080226 
+L 127.939091 409.280226 
+L 125.339091 404.080226 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 127.939091 468.850942 
+Q 127.939091 474.513914 127.939091 478.164426 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 472.964426 
+L 127.939091 478.164426 
+L 125.339091 472.964426 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 127.939091 537.735142 
+Q 127.939091 543.398114 127.939091 547.048626 
+" clip-path="url(#p1905b319f8)" style="fill: none; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 130.539091 541.848626 
+L 127.939091 547.048626 
+L 125.339091 541.848626 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #52668c; stroke: #52668c; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 33.872465 197.13312 
+L 198.721898 197.13312 
+Q 203.378662 197.13312 203.378662 185.49072 
+L 203.378662 143.57808 
+Q 203.378662 131.93568 198.721898 131.93568 
+L 33.872465 131.93568 
+Q 29.215702 131.93568 29.215702 143.57808 
+L 29.215702 185.49072 
+Q 29.215702 197.13312 33.872465 197.13312 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #e8ebf8; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 33.872465 266.01732 
+L 198.721898 266.01732 
+Q 203.378662 266.01732 203.378662 254.37492 
+L 203.378662 212.46228 
+Q 203.378662 200.81988 198.721898 200.81988 
+L 33.872465 200.81988 
+Q 29.215702 200.81988 29.215702 212.46228 
+L 29.215702 254.37492 
+Q 29.215702 266.01732 33.872465 266.01732 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 33.872465 334.90152 
+L 198.721898 334.90152 
+Q 203.378662 334.90152 203.378662 323.25912 
+L 203.378662 281.34648 
+Q 203.378662 269.70408 198.721898 269.70408 
+L 33.872465 269.70408 
+Q 29.215702 269.70408 29.215702 281.34648 
+L 29.215702 323.25912 
+Q 29.215702 334.90152 33.872465 334.90152 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 33.872465 403.78572 
+L 198.721898 403.78572 
+Q 203.378662 403.78572 203.378662 392.14332 
+L 203.378662 350.23068 
+Q 203.378662 338.58828 198.721898 338.58828 
+L 33.872465 338.58828 
+Q 29.215702 338.58828 29.215702 350.23068 
+L 29.215702 392.14332 
+Q 29.215702 403.78572 33.872465 403.78572 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 33.872465 472.66992 
+L 198.721898 472.66992 
+Q 203.378662 472.66992 203.378662 461.02752 
+L 203.378662 419.11488 
+Q 203.378662 407.47248 198.721898 407.47248 
+L 33.872465 407.47248 
+Q 29.215702 407.47248 29.215702 419.11488 
+L 29.215702 461.02752 
+Q 29.215702 472.66992 33.872465 472.66992 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 33.872465 541.55412 
+L 198.721898 541.55412 
+Q 203.378662 541.55412 203.378662 529.91172 
+L 203.378662 487.99908 
+Q 203.378662 476.35668 198.721898 476.35668 
+L 33.872465 476.35668 
+Q 29.215702 476.35668 29.215702 487.99908 
+L 29.215702 529.91172 
+Q 29.215702 541.55412 33.872465 541.55412 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 33.872465 610.43832 
+L 198.721898 610.43832 
+Q 203.378662 610.43832 203.378662 598.79592 
+L 203.378662 556.88328 
+Q 203.378662 545.24088 198.721898 545.24088 
+L 33.872465 545.24088 
+Q 29.215702 545.24088 29.215702 556.88328 
+L 29.215702 598.79592 
+Q 29.215702 610.43832 33.872465 610.43832 
+z
+" clip-path="url(#p1905b319f8)" style="fill: #e8ebf8; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_15">
+     <path d="M 204.939882 204.9765 
+L 255.393007 204.9765 
+L 255.393007 192.9765 
+L 204.939882 192.9765 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="201.574156" transform="rotate(-0 205.939882 201.574156)">KER 2605</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_16">
+     <path d="M 204.939882 273.8607 
+L 255.393007 273.8607 
+L 255.393007 261.8607 
+L 204.939882 261.8607 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="270.458356" transform="rotate(-0 205.939882 270.458356)">KER 2625</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_17">
+     <path d="M 204.939882 342.7449 
+L 255.393007 342.7449 
+L 255.393007 330.7449 
+L 204.939882 330.7449 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="339.342556" transform="rotate(-0 205.939882 339.342556)">KER 3242</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_18">
+     <path d="M 204.939882 411.6291 
+L 255.393007 411.6291 
+L 255.393007 399.6291 
+L 204.939882 399.6291 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="408.226756" transform="rotate(-0 205.939882 408.226756)">KER 3243</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_19">
+     <path d="M 204.939882 480.5133 
+L 249.030507 480.5133 
+L 249.030507 468.5133 
+L 204.939882 468.5133 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="477.110956" transform="rotate(-0 205.939882 477.110956)">KER 749</text>
+   </g>
+   <g id="text_6">
+    <g id="patch_20">
+     <path d="M 204.939882 549.3975 
+L 249.030507 549.3975 
+L 249.030507 537.3975 
+L 204.939882 537.3975 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52668c" x="205.939882" y="545.995156" transform="rotate(-0 205.939882 545.995156)">KER 748</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="127.939091" y="654.455878" transform="rotate(-0 127.939091 654.455878)">6 registered KERs; not chemical-specific evidence.</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle" x="127.939091" y="82.68" transform="rotate(-0 127.939091 82.68)">AOP 442</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(89.545307 153.71856)">MIE 1353</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(61.58144 167.521705)">Binding to voltage-</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(52.26644 181.324849)">gated sodium channel</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(92.431987 215.701188)">KE 1977</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(56.401049 229.504332)">Disruption of sodium</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(73.396791 243.307477)">channel gating</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(94.179447 257.110621)">kinetics</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(92.431987 291.48696)">KE 1983</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(59.708197 305.290105)">Disruption of action</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(57.620229 319.093249)">potential generation</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(92.431987 353.469588)">KE 2005</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(95.548666 367.272732)">Altered</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(55.916791 381.075877)">neurotransmission in</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(78.364252 394.879021)">development</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(96.090424 429.255809)">KE 757</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(56.603197 443.058954)">Altered hippocampal</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(90.829174 456.8612)">anatomy</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(96.090424 498.13956)">KE 758</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(56.603197 511.942705)">Altered hippocampal</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(85.319057 525.745849)">physiology</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(95.135385 567.02376)">AO 402</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(61.936322 580.826905)">Cognitive function,</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(86.464565 594.630049)">decreased</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_21">
+    <path d="M 306.517353 197.13312 
+L 446.944647 197.13312 
+Q 450.91152 197.13312 450.91152 185.49072 
+L 450.91152 143.57808 
+Q 450.91152 131.93568 446.944647 131.93568 
+L 306.517353 131.93568 
+Q 302.55048 131.93568 302.55048 143.57808 
+L 302.55048 185.49072 
+Q 302.55048 197.13312 306.517353 197.13312 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #e8ebf8; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 306.517353 279.79416 
+L 446.944647 279.79416 
+Q 450.91152 279.79416 450.91152 268.15176 
+L 450.91152 226.23912 
+Q 450.91152 214.59672 446.944647 214.59672 
+L 306.517353 214.59672 
+Q 302.55048 214.59672 302.55048 226.23912 
+L 302.55048 268.15176 
+Q 302.55048 279.79416 306.517353 279.79416 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 306.517353 362.4552 
+L 446.944647 362.4552 
+Q 450.91152 362.4552 450.91152 350.8128 
+L 450.91152 308.90016 
+Q 450.91152 297.25776 446.944647 297.25776 
+L 306.517353 297.25776 
+Q 302.55048 297.25776 302.55048 308.90016 
+L 302.55048 350.8128 
+Q 302.55048 362.4552 306.517353 362.4552 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 306.517353 445.11624 
+L 446.944647 445.11624 
+Q 450.91152 445.11624 450.91152 433.47384 
+L 450.91152 391.5612 
+Q 450.91152 379.9188 446.944647 379.9188 
+L 306.517353 379.9188 
+Q 302.55048 379.9188 302.55048 391.5612 
+L 302.55048 433.47384 
+Q 302.55048 445.11624 306.517353 445.11624 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 306.517353 527.77728 
+L 446.944647 527.77728 
+Q 450.91152 527.77728 450.91152 516.13488 
+L 450.91152 474.22224 
+Q 450.91152 462.57984 446.944647 462.57984 
+L 306.517353 462.57984 
+Q 302.55048 462.57984 302.55048 474.22224 
+L 302.55048 516.13488 
+Q 302.55048 527.77728 306.517353 527.77728 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #eaf2f5; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 306.517353 610.43832 
+L 446.944647 610.43832 
+Q 450.91152 610.43832 450.91152 598.79592 
+L 450.91152 556.88328 
+Q 450.91152 545.24088 446.944647 545.24088 
+L 306.517353 545.24088 
+Q 302.55048 545.24088 302.55048 556.88328 
+L 302.55048 598.79592 
+Q 302.55048 610.43832 306.517353 610.43832 
+z
+" clip-path="url(#p347a12d69e)" style="fill: #e8ebf8; stroke: #44536c; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #8a4d31" x="386.648182" y="654.455878" transform="rotate(-0 386.648182 654.455878)">0 registered KERs; events are unconnected.</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle" x="386.648182" y="82.68" transform="rotate(-0 386.648182 82.68)">AOP 489</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(349.979125 153.71856)">MIE 1353</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(322.015258 167.521705)">Binding to voltage-</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(312.700258 181.324849)">gated sodium channel</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(352.865805 229.478028)">KE 1977</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(316.834867 243.281172)">Disruption of sodium</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(333.830609 257.084317)">channel gating</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(354.613266 270.887461)">kinetics</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(352.865805 312.139068)">KE 2116</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(346.121234 325.942212)">Decreased</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(330.25393 339.745357)">oligodendrocyte</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(336.175531 353.548501)">differentiation</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(352.865805 408.603252)">KE 2107</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(327.916195 422.406397)">Hypomyelination</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(352.865805 484.363169)">KE 2108</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(321.812211 498.166314)">Altered white brain</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(357.196273 511.96856)">matter</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(355.569203 567.02376)">AO 402</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(322.370141 580.826905)">Cognitive function,</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'" transform="translate(346.898383 594.630049)">decreased</text>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle" x="241.02" y="22.917656" transform="rotate(-0 241.02 22.917656)">AOP-Wiki event structure relevant to AO402</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1905b319f8">
+   <rect x="11.52" y="94.68" width="232.838182" height="582.12"/>
+  </clipPath>
+  <clipPath id="p347a12d69e">
+   <rect x="287.476364" y="94.68" width="198.343636" height="582.12"/>
+  </clipPath>
+ </defs>
+</svg>

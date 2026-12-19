@@ -1,0 +1,11 @@
+# Optional local PDF table audit dependencies (Python 3.12).
+# Install these first, then install the Unstructured fast-parser shim as noted
+# in experiment/README.md. No hosted service or paid API is used.
+unstructured==0.27.37
+pdfminer.six==20260107
+pypdf==7.1.1
+pypdfium2==5.15.2
+pi-heif==1.4.0
+pdf2image==1.17.0
+pikepdf==10.18.2
+unstructured-pytesseract==0.3.15
