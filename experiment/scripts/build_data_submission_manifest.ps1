@@ -220,7 +220,12 @@ $analysisFiles = @(
   'report/generated_solar_20261207_02/ao402_report_source.md',
   'report/generated_solar_20261207_02/ao402_comparative_evidence_report.docx',
   'report/generated_solar_20261207_02/ao402_comparative_evidence_report.pdf',
-  'report/generated_solar_20261207_02/ao402_report_qa.json'
+  'report/generated_solar_20261207_02/ao402_report_qa.json',
+  'report/generated_solar_20261220_04/ao402_report_source.md',
+  'report/generated_solar_20261220_04/ao402_comparative_evidence_report.docx',
+  'report/generated_solar_20261220_04/ao402_comparative_evidence_report.pdf',
+  'report/generated_solar_20261220_04/ao402_report_qa.json',
+  'experiment/results/ao402_solar_pro4_finalization_2026-12-20.md'
 )
 foreach ($relative in $analysisFiles) {
   $filePath = Join-Path $root $relative

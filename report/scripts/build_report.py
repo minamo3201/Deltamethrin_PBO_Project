@@ -146,6 +146,73 @@ def parse_markdown(source: str) -> list[Block]:
     return compact
 
 
+def normalize_figure_captions(source: str) -> tuple[str, list[int]]:
+    """Copy Figure N image alt text to a standalone caption when absent."""
+    image_re = re.compile(r"^!\[(Figure\s+\d+\s*\.\s*.+?)\]\(([^)]+)\)\s*$", re.I)
+    caption_re = re.compile(r"^Figure\s+\d+\s*\.\s*\S", re.I)
+    newline = "\r\n" if "\r\n" in source else "\n"
+    lines = source.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    output: list[str] = []
+    added: list[int] = []
+    for index, line in enumerate(lines):
+        output.append(line)
+        match = image_re.fullmatch(line.strip())
+        if not match:
+            continue
+        caption = match.group(1).strip()
+        previous = index - 1
+        while previous >= 0 and not lines[previous].strip():
+            previous -= 1
+        has_preceding = previous >= 0 and bool(caption_re.match(lines[previous].strip()))
+        following = index + 1
+        while following < len(lines) and not lines[following].strip():
+            following += 1
+        has_following = following < len(lines) and bool(caption_re.match(lines[following].strip()))
+        if has_preceding or has_following:
+            continue
+        output.extend(["", caption])
+        number = re.match(r"(?i)^Figure\s+(\d+)", caption)
+        if number:
+            added.append(int(number.group(1)))
+    return "\n".join(output).replace("\n", newline), added
+
+
+def normalize_canonical_source(source_path: Path) -> int:
+    """Apply formatting-only caption normalization to the canonical manuscript."""
+    canonical = (Path(__file__).resolve().parents[2] / "report/ao402_report_source.md").resolve()
+    source_path = source_path.resolve()
+    if source_path != canonical:
+        raise ValueError(f"Only the canonical manuscript may be normalized: {canonical}")
+    raw = source_path.read_bytes()
+    has_bom = raw.startswith(b"\xef\xbb\xbf")
+    updated, added = normalize_figure_captions(raw.decode("utf-8-sig"))
+    if not added:
+        print(f"Figure captions already explicit; source unchanged: {source_path}")
+        return 0
+    payload = updated.encode("utf-8")
+    if has_bom:
+        payload = b"\xef\xbb\xbf" + payload
+    digest_before = hashlib.sha256(raw).hexdigest()
+    fd, temp_name = tempfile.mkstemp(prefix=".ao402-caption-", suffix=".tmp", dir=source_path.parent)
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, source_path)
+    except Exception:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        raise
+    digest_after = hashlib.sha256(payload).hexdigest()
+    print(f"Added explicit caption paragraphs for figures: {added}")
+    print(f"Source SHA-256 before: {digest_before}")
+    print(f"Source SHA-256 after:  {digest_after}")
+    return 0
+
+
 def plain(text: str) -> str:
     text = re.sub(r"!\[(.*)\]\([^)]+\)", r"\1", text)
     pattern = inline_pattern()
@@ -167,6 +234,46 @@ def protect_numeric_table_cell(value: str, header: str) -> str:
     if re.search(r"\b(?:sid|aid|ac50)\b", str(header), re.I):
         return re.sub(r"\s+", "\u00a0", str(value).strip())
     return str(value)
+
+
+def table_display_value(value: str, header: str) -> str:
+    """Shorten visible source-record URLs while preserving clickable targets."""
+    value = str(value).strip()
+    if re.search(r"\bsource\s+(?:record|page)\b", str(header), re.I):
+        match = re.fullmatch(r"https?://[^\s]+", value, re.I)
+        if match:
+            url = match.group(0)
+            host = url.split("/", 3)[2].casefold()
+            if "pubchem.ncbi.nlm.nih.gov" in host: label = "PubChem"
+            elif "ctdbase.org" in host: label = "CTD"
+            elif "pubmed.ncbi.nlm.nih.gov" in host: label = "PubMed"
+            elif "epa.gov" in host: label = "EPA"
+            else: label = host.removeprefix("www.")
+            return f"[{label}]({url})"
+    return value
+
+
+def table_column_weights(headers: list[str]) -> list[float]:
+    """Allocate table width by field meaning, preserving room for long evidence fields."""
+    weights = []
+    for header in headers:
+        h = re.sub(r"\s+", " ", str(header).casefold()).strip()
+        if re.search(r"\bsource\s+(?:record|page)\b", h): score = 0.9
+        elif "limitation" in h: score = 2.0
+        elif re.search(r"endpoint|result|relationship|description", h): score = 2.1
+        elif re.search(r"condition|study / model|study/model", h): score = 2.0
+        elif "chemical name" in h: score = 1.55
+        elif h in {"chemical", "compound"}: score = 1.55
+        elif re.search(r"gene symbol|target gene|\bgene\b", h): score = 1.3
+        elif re.search(r"species|model", h): score = 1.45
+        elif re.search(r"\b(?:sid|aid|ac50|pmid|doi|taxon id|gene id)\b", h): score = 1.1
+        elif re.search(r"measured value|\bvalue\b|clint", h): score = 1.2
+        elif re.search(r"\bunit\b", h): score = 0.65
+        elif re.search(r"outcome|evidence class|call", h): score = 1.0
+        elif re.search(r"database|\bdb\b", h): score = 1.05
+        else: score = 1.35
+        weights.append(score)
+    return weights
 
 
 def inline_pattern() -> re.Pattern:
@@ -435,7 +542,17 @@ def validate_latest_evidence_coverage(blocks: list[Block]) -> dict[str, Any]:
     references: list[str] = []
     reference_source: list[str] = []
     in_references = False
+    in_data_availability = False
+    data_availability: list[str] = []
     for block in blocks:
+        if block.kind == "heading":
+            heading_text = plain(block.value).strip().casefold()
+            heading_level = int(block.extra or 1)
+            if heading_text == "data availability and reproducibility":
+                in_data_availability = True
+                continue
+            if in_data_availability and heading_level <= 2:
+                in_data_availability = False
         if block.kind == "heading" and plain(block.value).strip().casefold() == "references":
             in_references = True
             continue
@@ -455,8 +572,11 @@ def validate_latest_evidence_coverage(blocks: list[Block]) -> dict[str, Any]:
             pre_reference.append(text)
             if block.kind == "paragraph":
                 pre_reference_prose.append(plain(block.value))
+        if in_data_availability:
+            data_availability.append(text)
     body = "\n".join(pre_reference).casefold()
     prose = "\n".join(pre_reference_prose).casefold()
+    reproducibility_note = "\n".join(data_availability).casefold()
     refs = "\n".join(references).casefold()
     reference_numbers_by_pmid: dict[str, set[int]] = {}
     # Keep Markdown link targets for identifier extraction. plain() intentionally
@@ -509,7 +629,7 @@ def validate_latest_evidence_coverage(blocks: list[Block]) -> dict[str, Any]:
         "experiment/scripts/plot_epa_age_cyp_ces_metabolism.py",
         "experiment/scripts/verify_age_cyp_ces_plot_reproducibility.py",
     ):
-        checks[f"current reproduction path {path}"] = path.casefold() in body
+        checks[f"current reproduction path {path}"] = path.casefold() in reproducibility_note
     conclusion_positions = list(re.finditer(r"\bconclusion\b[:\s]*", body))
     conclusion = body[conclusion_positions[-1].end():] if conclusion_positions else ""
     checks["conclusion integrates mouse co-exposure evidence"] = record_in_text("512227", conclusion)
@@ -748,7 +868,7 @@ def render_docx(blocks: list[Block], source_path: Path, repo_root: Path, output:
     doc = Document()
     sec = doc.sections[0]
     sec.top_margin = Inches(.65); sec.bottom_margin = Inches(.65)
-    sec.left_margin = Inches(.72); sec.right_margin = Inches(.72)
+    sec.left_margin = Inches(.55); sec.right_margin = Inches(.55)
     normal = doc.styles["Normal"]; normal.font.name = "Arial"; normal.font.size = Pt(10)
     normal.paragraph_format.space_after = Pt(5)
     for name, size in (("Heading 1", 15), ("Heading 2", 12.5), ("Heading 3", 11)):
@@ -776,12 +896,7 @@ def render_docx(blocks: list[Block], source_path: Path, repo_root: Path, output:
             table = doc.add_table(rows=1, cols=len(rows[0])); table.style = "Light Shading Accent 1"
             table.alignment = WD_TABLE_ALIGNMENT.CENTER; table.autofit = False
             available_in = (sec.page_width - sec.left_margin - sec.right_margin) / 914400
-            col_scores = []
-            for col_idx, header in enumerate(rows[0]):
-                longest = max([len(str(header))] + [len(str(row[col_idx])) for row in rows[1:]])
-                score = min(1.9, max(.65, (min(longest, 36) / 10) ** .5))
-                if re.search(r"\b(?:sid|aid|ac50|pmid|doi)\b", str(header), re.I): score = max(score, 1.5)
-                col_scores.append(score)
+            col_scores = table_column_weights(rows[0])
             score_total = sum(col_scores)
             for col_idx, score in enumerate(col_scores):
                 table.columns[col_idx].width = Inches(available_in * score / score_total)
@@ -791,7 +906,7 @@ def render_docx(blocks: list[Block], source_path: Path, repo_root: Path, output:
                     cell.width = Inches(available_in * col_scores[col_idx] / score_total)
                     cell.text = ""
                     p = cell.paragraphs[0]; p.paragraph_format.space_after = Pt(1)
-                    docx_inline(p, protect_numeric_table_cell(value, rows[0][col_idx]))
+                    docx_inline(p, protect_numeric_table_cell(table_display_value(value, rows[0][col_idx]), rows[0][col_idx]))
                     if re.search(r"\b(?:sid|aid|ac50)\b", str(rows[0][col_idx]), re.I):
                         nowrap = OxmlElement("w:noWrap"); cell._tc.get_or_add_tcPr().append(nowrap)
                     for run in p.runs: run.font.size = Pt(8.5)
@@ -836,7 +951,7 @@ def render_pdf(blocks: list[Block], source_path: Path, repo_root: Path, output: 
                                     SimpleDocTemplate, Spacer, Table, TableStyle)
 
     page_w, page_h = A4
-    left = right = 17 * mm; top = bottom = 16 * mm
+    left = right = 12 * mm; top = bottom = 16 * mm
     width = page_w - left - right
     styles = getSampleStyleSheet()
     body = ParagraphStyle("ReportBody", parent=styles["BodyText"], fontName="Helvetica", fontSize=9.5, leading=12, spaceAfter=5)
@@ -863,17 +978,11 @@ def render_pdf(blocks: list[Block], source_path: Path, repo_root: Path, output: 
             story.append(Preformatted(block.value, code_style, maxLineLength=96, newLineChars=""))
         elif block.kind == "table":
             raw = block.value
-            data = [[Paragraph(pdf_inline(protect_numeric_table_cell(v, raw[0][idx])), ParagraphStyle("TableHead", parent=body, fontName="Helvetica-Bold", fontSize=8, leading=9)) for idx, v in enumerate(raw[0])]]
-            for row in raw[1:]: data.append([Paragraph(pdf_inline(protect_numeric_table_cell(v, raw[0][idx])), ParagraphStyle("TableCell", parent=body, fontSize=7.8, leading=9)) for idx, v in enumerate(row)])
-            # Equal widths made short ID columns waste space while forcing
-            # prose columns into awkward word-by-word wrapping. Allocate widths
-            # from bounded per-column content lengths, then normalize to page.
-            col_scores = []
-            for col_idx, header in enumerate(raw[0]):
-                longest = max([len(str(header))] + [len(str(row[col_idx])) for row in raw[1:]])
-                score = min(1.9, max(.65, (min(longest, 36) / 10) ** .5))
-                if re.search(r"\b(?:sid|aid|ac50|pmid|doi)\b", str(header), re.I): score = max(score, 1.5)
-                col_scores.append(score)
+            head_style = ParagraphStyle("TableHead", parent=body, fontName="Helvetica-Bold", fontSize=8, leading=9, splitLongWords=0)
+            cell_style = ParagraphStyle("TableCell", parent=body, fontSize=7.8, leading=9, splitLongWords=0)
+            data = [[Paragraph(pdf_inline(protect_numeric_table_cell(table_display_value(v, raw[0][idx]), raw[0][idx])), head_style) for idx, v in enumerate(raw[0])]]
+            for row in raw[1:]: data.append([Paragraph(pdf_inline(protect_numeric_table_cell(table_display_value(v, raw[0][idx]), raw[0][idx])), cell_style) for idx, v in enumerate(row)])
+            col_scores = table_column_weights(raw[0])
             score_total = sum(col_scores)
             col_widths = [width * score / score_total for score in col_scores]
             t = Table(data, colWidths=col_widths, repeatRows=1, hAlign="CENTER", splitByRow=1)
@@ -881,7 +990,7 @@ def render_pdf(blocks: list[Block], source_path: Path, repo_root: Path, output: 
                 ("GRID", (0, 0), (-1, -1), .35, colors.HexColor("#888888")),
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#D9E1F2")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
                 ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
             ]))
             story.extend([t, Spacer(1, 4)])
@@ -953,6 +1062,7 @@ def main() -> int:
     ap.add_argument("--source", required=True, help="Solar Pro 4-authored Markdown source (content is not generated here)")
     ap.add_argument("--out-dir", default="report/generated", help="Output folder; defaults to a new folder that preserves existing reports")
     ap.add_argument("--overwrite", action="store_true", help="Allow replacing files in the selected output directory")
+    ap.add_argument("--normalize-figure-captions", action="store_true", help="Copy existing Figure N image alt text into explicit caption paragraphs, then exit")
     ap.add_argument("--allow-noncanonical-source", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
     repo = Path(__file__).resolve().parents[2]
@@ -961,6 +1071,11 @@ def main() -> int:
     if not out_dir.is_absolute(): out_dir = repo / out_dir
     if not source_path.is_file(): ap.error(f"Source Markdown not found: {source_path}")
     canonical_source = (repo / "report" / "ao402_report_source.md").resolve()
+    if args.normalize_figure_captions:
+        try:
+            return normalize_canonical_source(source_path)
+        except (OSError, UnicodeError, ValueError) as exc:
+            ap.error(str(exc))
     if source_path != canonical_source and not args.allow_noncanonical_source:
         ap.error(f"Report builds must use the current canonical source {canonical_source}; archived/older manuscripts cannot be rendered directly")
     source_bytes = source_path.read_bytes()

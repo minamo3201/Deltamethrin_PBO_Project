@@ -81,6 +81,14 @@ def valid_fixture_source() -> str:
             f"Figure {n}. {caption}",
             f"![Figure {n}. {caption} Extra context [1, 2].](experiment/figures/{name})", "",
         ])
+    lines.extend([
+        "## Data Availability and Reproducibility", "",
+        "Current figure reproduction paths:",
+        "- `experiment/scripts/create_ao402_mixture_figure_set_v3.py`",
+        "- `experiment/scripts/verify_ao402_mixture_figure_reproducibility_v3.py`",
+        "- `experiment/scripts/plot_epa_age_cyp_ces_metabolism.py`",
+        "- `experiment/scripts/verify_age_cyp_ces_plot_reproducibility.py`",
+    ])
     return "\n".join(lines)
 
 
@@ -354,6 +362,74 @@ class ReportPipelineStructuralTest(unittest.TestCase):
         blocks = parse_markdown("![Figure 1. This alt text must not pass caption QA](experiment/figures/example.png)")
         image = next(block for block in blocks if block.kind == "image")
         self.assertEqual(image.extra, "")
+
+    def test_caption_normalizer_materializes_existing_figure_alt_text(self):
+        from report.scripts.build_report import normalize_figure_captions, parse_markdown
+
+        source = "\n\n".join(
+            f"![Figure {n}. Figure caption {n}.](experiment/figures/{name})"
+            for n, name in enumerate(FIGURES, 1)
+        )
+        normalized, added = normalize_figure_captions(source)
+        self.assertEqual(added, list(range(1, 7)))
+        images = [block for block in parse_markdown(normalized) if block.kind == "image"]
+        self.assertEqual(len(images), 6)
+        self.assertTrue(all(block.extra.strip().startswith(f"Figure {n}.") for n, block in enumerate(images, 1)))
+
+    def test_caption_normalizer_is_idempotent_and_preserves_explicit_captions(self):
+        from report.scripts.build_report import normalize_figure_captions
+
+        source = "Figure 1. Existing caption.\n\n![Figure 1. Alt text.](figure.png)\n"
+        once, added_once = normalize_figure_captions(source)
+        twice, added_twice = normalize_figure_captions(once)
+        self.assertEqual(added_once, [])
+        self.assertEqual(added_twice, [])
+        self.assertEqual(once, source)
+        self.assertEqual(twice, source)
+
+    def test_caption_normalizer_does_not_promote_generic_alt_text(self):
+        from report.scripts.build_report import normalize_figure_captions
+
+        source = "![An image without a caption.](figure.png)\n"
+        normalized, added = normalize_figure_captions(source)
+        self.assertEqual(added, [])
+        self.assertEqual(normalized, source)
+
+    def test_source_record_links_keep_targets_with_short_display_labels(self):
+        from report.scripts.build_report import table_display_value
+
+        url = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2283107/CSV?cid=40585,5794"
+        self.assertEqual(table_display_value(url, "Source record"), f"[PubChem]({url})")
+        self.assertEqual(table_display_value("Active", "Outcome"), "Active")
+
+    def test_wide_table_weights_reserve_space_for_chemical_and_condition_fields(self):
+        from report.scripts.build_report import table_column_weights
+
+        weights = table_column_weights(["Target gene", "Chemical", "AID", "SID", "Species/model", "Assay conditions", "Measured value", "Unit", "Outcome", "Source record"])
+        self.assertEqual(len(weights), 10)
+        self.assertGreater(weights[1], weights[2])
+        self.assertGreater(weights[5], weights[-1])
+
+    def test_reproduction_paths_are_checked_in_data_availability_after_references(self):
+        from report.scripts.build_report import parse_markdown, validate_latest_evidence_coverage
+
+        paths = [
+            "experiment/scripts/create_ao402_mixture_figure_set_v3.py",
+            "experiment/scripts/verify_ao402_mixture_figure_reproducibility_v3.py",
+            "experiment/scripts/plot_epa_age_cyp_ces_metabolism.py",
+            "experiment/scripts/verify_age_cyp_ces_plot_reproducibility.py",
+        ]
+        source = (
+            "## References\n\n[1] Example. https://example.org/\n\n"
+            "## Data Availability and Reproducibility\n\n"
+            + "\n".join(f"- `{path}`" for path in paths)
+        )
+        result = validate_latest_evidence_coverage(parse_markdown(source))
+        self.assertFalse(any(name.startswith("current reproduction path ") for name in result["missing"]))
+
+        source_without_one = source.replace(paths[-1], "removed.py")
+        result = validate_latest_evidence_coverage(parse_markdown(source_without_one))
+        self.assertIn(f"current reproduction path {paths[-1]}", result["missing"])
 
     def test_aid_2283107_requires_both_chemical_specific_cyp2d6_records(self):
         from report.scripts.build_report import parse_markdown, validate_required_tables

@@ -13,8 +13,8 @@ The project compares the compounds' target, gene/protein, assay, pathway, AOP, a
 - The comparison identifies paired PubChem CYP assay records for CYP2C9, CYP2D6, and CYP2C19, and CTD gene-symbol overlaps SHH and SMO. CTD identity/species caveats and assay-specific discordance remain visible; shared records do not establish a chemical-chemical interaction or an AO402 mechanism.
 - AOP-Wiki records contain six registered KERs for AOP442 and no registered KERs for AOP489 in the reviewed extract. KEGG links represent gene membership, not chemical-induced pathway change.
 - The current network set has seven v3 Matplotlib figure concepts (PNG/PDF/SVG); the additional EPA age plot has its own PNG/PDF/SVG reproducibility check. Legacy figures remain preserved. The dated verifiers record deterministic reruns in this environment.
-- Solar Pro 4 independently authored the report in a clean local test copy on 2026-12-05; a separate local build reproduction on 2026-12-07 passed QA with an 18-page PDF. The latest verified source snapshot, DOCX, PDF, and QA JSON are in `report/generated_solar_20261207_02/` (`status: PASS`). These are local independent-reproduction results; a fresh GitHub-clone reproduction has not yet been performed. See `experiment/results/model_report_generation_comparison_2026-12-04.md` and the dated run record for the execution details. `skill/evidence-report/SKILL.md` remains the controlling Solar Pro 4/Solar Mini 4.5 report entry point.
-- The 2026-12-14 independent test copy contains an incomplete saved Solar Pro 4 draft. Two 2026-12-18 Solar Pro 4 `max` continuation attempts stopped before rendering: the first failed official source preflight, and the second stopped after repeated PowerShell command-syntax errors without editing the source. Neither produced DOCX, PDF, or QA JSON; the 2026-12-07 PASS artifacts remain the latest verified report. See `experiment/results/model_report_generation_comparison_2026-12-04.md`. `max` remains unvalidated.
+- Solar Pro 4 authored a new report in a clean local GitHub clone on 2026-12-19 using reasoning variant `max`. On 2026-12-20, one approved Solar Pro 4 `max` call made only the requested targeted edits (AID 2283107 prose, duplicate rationale, and a PMID 37019170 in-text citation); deterministic caption normalization and duplicate-sentence cleanup followed. The official build and QA passed with an 18-page PDF, 7 tables, and 6 figures. The report source, PDF, DOCX, and QA JSON are in `report/generated_solar_20261220_04/`. The 2026-12-07 PASS report is preserved in `report/generated_solar_20261207_02/` as the prior successful version. The local clean-clone authoring/build run is recorded in `experiment/results/ao402_solar_pro4_finalization_2026-12-20.md`; a fresh clone after the current push is still to be checked.
+- Earlier incomplete and failed attempts remain documented as history, not current status. The 2026-12-14 draft and two 2026-12-18 continuation attempts did not produce a passing report; see `experiment/results/model_report_generation_comparison_2026-12-04.md` and the dated finalization record. The latest PASS is the 2026-12-20 report.
 
 ## Model context and reasoning profile
 
@@ -25,15 +25,15 @@ Read the installed OpenCode/Upstage catalog before a report run with `opencode.c
 | `upstage/solar-pro4` | 524,288 tokens | 131,072 tokens | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
 | `upstage/solar-mini-4-5` | 524,288 tokens | 131,072 tokens | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
 
-The context is shared by input and output; reasoning tokens count toward output. `max` selects reasoning effort and does not set the output-token cap. These model limits are separate from account request quotas. The stored December 5, 7, and 14 sessions do not record a reasoning variant; treat their setting as unknown. The December 18 continuation test selects Solar Pro 4 with `max` and must be described as an experiment until the official build and QA pass.
+The context is shared by input and output; reasoning tokens count toward output. `max` selects reasoning effort and does not set the output-token cap. These model limits are separate from account request quotas. The stored December 5 and 7 sessions do not record a reasoning variant; treat their setting as unknown. The 2026-12-19 authoring and 2026-12-20 targeted revision used Solar Pro 4 with `max`; the resulting official build and QA passed. This is a verified setting for this run, not a guarantee for future runs.
 
-OpenCode 1.19.6 accepts an explicit model and reasoning variant on `run`; for the current saved-draft continuation, use the existing session in targeted-revision mode and set the model and variant outside the report prompt:
+OpenCode 1.19.6 accepts an explicit model and reasoning variant on `run`. For a clean new report, follow the minimal-prompt workflow below. For a separately authorized targeted revision, set the model and variant outside the report prompt:
 
 ```powershell
 opencode.cmd run --dir . --session <existing-session-id> --agent build --model upstage/solar-pro4 --variant max "Continue the saved report with only the listed targeted corrections."
 ```
 
-Explicitly request only the listed corrections to the saved `report/ao402_report_source.md`; do not use the new-report prompt for a targeted revision. Record the actual model, variant, source hashes, output files, and QA result in the dated run log. If an API request limit occurs, stop and preserve the manuscript; do not repeat the call in a loop.
+Explicitly request only listed corrections to the saved `report/ao402_report_source.md`; do not use the new-report prompt for a targeted revision. Record the actual model, variant, source hashes, output files, and QA result in the dated run log. If an API request limit occurs, stop and preserve the manuscript; do not repeat the call in a loop.
 
 ## Repository map
 
@@ -48,7 +48,7 @@ Explicitly request only the listed corrections to the saved `report/ao402_report
 | `experiment/results/` | Derived comparison tables, summaries, expanded edge ledger, source audit, and dated process log. |
 | `experiment/figures/` | Legacy figures and current report-ready PNG/PDF/SVG figure set. |
 | `skill/` | Research scope, database-use scope, evidence rules, and Solar Pro 4 report instructions. |
-| `report/` | Canonical source and generator/QA scripts are under `report/`; the latest verified Solar Pro 4 outputs are in `report/generated_solar_20261207_02/`. New runs use `report/generated_solar_<unique-run-id>/`. |
+| `report/` | Canonical source and generator/QA scripts are under `report/`; the latest verified Solar Pro 4 outputs are in `report/generated_solar_20261220_04/`. The prior successful report remains in `report/generated_solar_20261207_02/`. New runs use `report/generated_solar_<unique-run-id>/`. |
 
 See [`skill/database_usage_scope.md`](skill/database_usage_scope.md) for which databases are core analysis inputs, supporting context, screened-only, or not currently used.
 
@@ -104,12 +104,13 @@ For a clean checkout, install the listed Python dependencies once before report 
 py -3.12 -m pip install -r requirements.txt
 ```
 
-The selected model follows the Skill's order: use Bash to create the source-linked evidence brief, read the brief and required repository records with OpenCode `read`, write the complete English Markdown manuscript to `report/ao402_report_source.md` with OpenCode `write`, run the existing structural tests and report builder with Bash, then read QA diagnostics and correct the canonical source with `write` or `edit` if needed. In the report's reproducibility note, name the exact model or models actually used and distinguish initial drafting from later editing. DOCX and PDF continue to come from the same Markdown source. Each build uses a new `report/generated_solar_<unique-run-id>/` directory and must contain the source snapshot, DOCX, PDF, and QA JSON with `status: PASS`. Do not use a temporary manuscript path or change data, evidence, or QA criteria.
+The selected model follows the Skill's order: use Bash to create the source-linked evidence brief, read the brief and required repository records with OpenCode `read`, write the complete English Markdown manuscript to `report/ao402_report_source.md` with OpenCode `write`, run `py -3.12 report/scripts/build_report.py --source report/ao402_report_source.md --normalize-figure-captions`, then run structural tests and the official report builder. Caption normalization only promotes existing `Figure N.` image alt text to a standalone caption paragraph; it adds no scientific wording. In the report's reproducibility note, name the exact model or models actually used and distinguish initial drafting from later editing. DOCX and PDF come from the same Markdown source. Each build uses a new `report/generated_solar_<unique-run-id>/` directory and must contain the source snapshot, DOCX, PDF, and QA JSON with `status: PASS`. Do not use a temporary manuscript path or change data, evidence, or QA criteria.
 
 For manual build and regression verification from the repository root:
 
 ```powershell
 py -3.12 report/scripts/prepare_report_inputs.py
+py -3.12 report/scripts/build_report.py --source report/ao402_report_source.md --normalize-figure-captions
 py -3.12 -m unittest report.scripts.test_report_pipeline report.scripts.test_prepare_report_inputs -v
 py -3.12 report/scripts/build_report.py --source report/ao402_report_source.md --out-dir report/generated_solar_<unique-run-id>
 ```

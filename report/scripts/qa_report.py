@@ -13,7 +13,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from build_report import ADDITIONAL_REQUIRED_FIGURES, CORE_FIGURES, parse_markdown, plain, validate_source
+from build_report import ADDITIONAL_REQUIRED_FIGURES, CORE_FIGURES, parse_markdown, plain, table_display_value, validate_source
 URL_RE = re.compile(r"https?://(?:[^()\s<>\[\]{}]+|\([^()\s]*\))+", re.I)
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]+\]\((https?://(?:[^()\s]+|\([^()\s]*\))*)\)", re.I)
 TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
@@ -177,7 +177,12 @@ def main() -> int:
     source_figures = [b.value for b in blocks if b.kind == "image"]
     uncaptained_figures = [b.value for b in blocks if b.kind == "image" and not (b.extra or "").strip()]
     source_basenames = {Path(x).name for x in source_figures}
-    expected_text = "\n".join(plain(b.value) if b.kind in ("paragraph", "heading") else " ".join(plain(v) for r in b.value for v in r) if b.kind == "table" else " ".join(map(plain, b.value)) if b.kind == "list" else str(b.extra or "") if b.kind == "image" else str(b.value) if b.kind == "code" else "" for b in blocks)
+    expected_text = "\n".join(
+        plain(b.value) if b.kind in ("paragraph", "heading") else
+        " ".join(plain(table_display_value(value, b.value[0][col_idx])) for row in b.value for col_idx, value in enumerate(row)) if b.kind == "table" else
+        " ".join(map(plain, b.value)) if b.kind == "list" else str(b.extra or "") if b.kind == "image" else str(b.value) if b.kind == "code" else ""
+        for b in blocks
+    )
     doc_text, doc_tables, doc_images, doc_links, doc_paragraphs, doc_identifier, doc_keywords, image_fit = text_from_docx(docx_path)
     pdf_text, pages, pdf_images, pdf_links, pdf_subject, pdf_keywords = text_from_pdf(pdf_path)
     source_file_hash = hashlib.sha256(source_bytes).hexdigest()
